@@ -6,39 +6,38 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="蜜月行程">
 <meta name="robots" content="noindex, nofollow">
-<style>
-:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0}img{max-width:100%}[hidden]{display:none!important}
-</style>
 <title>歐洲蜜月 2027</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <style>
-/* Layout: a single-column travel companion — live "now" card first, bottom tab bar like an app.
-   Palette: stone paper + ink, wine (harvest season, romance) for "now", rail teal for transport. */
+/* Layout: single-column travel companion — live "now" card first, app-style bottom tab bar.
+   Palette: stone paper + ink, wine (harvest season) for "now", rail teal for transport/links. */
 :root{
   --bg:#F3F4F1; --surface:#FFFFFF; --ink:#1D232C; --muted:#5D6572; --line:#DCDFE3;
   --wine:#8A2C4B; --wine-soft:#F4E6EB; --rail:#2C6A6E; --rail-soft:#E3EFEF;
-  --good:#2F7D4F; --warn:#9A5F0E; --warn-soft:#FBF0DD; --on-accent:#FFFFFF;
+  --good:#2F7D4F; --good-soft:#E3F2E8; --warn:#9A5F0E; --warn-soft:#FBF0DD; --on-accent:#FFFFFF; --scrim:rgba(20,24,30,.45);
   --font-display:'Noto Serif TC','Songti TC','PMingLiU',serif;
   --font-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;
   --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#121419; --surface:#1B1F27; --ink:#E7E9ED; --muted:#9AA2AE; --line:#2B303A;
   --wine:#E07A9C; --wine-soft:#3A2230; --rail:#6CC0C3; --rail-soft:#1D3436;
-  --good:#6FCF97; --warn:#E3A94B; --warn-soft:#3A2E18; --on-accent:#16181E; color-scheme:dark}}
+  --good:#6FCF97; --good-soft:#1C3326; --warn:#E3A94B; --warn-soft:#3A2E18; --on-accent:#16181E; --scrim:rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#121419; --surface:#1B1F27; --ink:#E7E9ED; --muted:#9AA2AE; --line:#2B303A;
   --wine:#E07A9C; --wine-soft:#3A2230; --rail:#6CC0C3; --rail-soft:#1D3436;
-  --good:#6FCF97; --warn:#E3A94B; --warn-soft:#3A2E18; --on-accent:#16181E; color-scheme:dark}
+  --good:#6FCF97; --good-soft:#1C3326; --warn:#E3A94B; --warn-soft:#3A2E18; --on-accent:#16181E; --scrim:rgba(0,0,0,.6); color-scheme:dark}
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;
+[hidden]{display:none!important}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:0 calc(88px + env(safe-area-inset-bottom,0px))}
+  padding-block:0 calc(88px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
 .app{max-width:720px;margin:0 auto}
 a{color:var(--rail)}
 h1,h2,h3{text-wrap:balance}
@@ -49,8 +48,9 @@ h1,h2,h3{text-wrap:balance}
 .clock{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 10px}
 .clock .lbl{font-size:.68rem;color:var(--muted);letter-spacing:.08em}
 .clock .t{font-family:var(--font-mono);font-size:1.02rem;font-variant-numeric:tabular-nums;line-height:1.3}
-.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--warn-soft);color:var(--warn);
-  border-radius:10px;padding:8px 12px;font-size:.85rem;margin-block:6px}
+.banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-radius:10px;padding:8px 12px;font-size:.85rem;margin-block:6px}
+.banner.warn{background:var(--warn-soft);color:var(--warn)}
+.banner.wine{background:var(--wine-soft);color:var(--wine)}
 section{margin-block:18px}
 h2{font-family:var(--font-display);font-size:1.15rem;margin:0 0 10px;letter-spacing:.02em}
 h3{font-size:1rem;margin:0}
@@ -64,14 +64,20 @@ h3{font-size:1rem;margin:0}
 .chip{display:inline-flex;align-items:center;font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--rail-soft);color:var(--rail);font-weight:500;letter-spacing:.03em;white-space:nowrap}
 .chip.wine{background:var(--wine-soft);color:var(--wine)}
 .chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.good{background:var(--good-soft);color:var(--good)}
 .chip.plain{background:transparent;border:1px solid var(--line);color:var(--muted)}
 .btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:10px;
-  font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.3}
 .btn.primary{background:var(--wine);border-color:var(--wine);color:var(--on-accent)}
 .btn.small{padding:5px 10px;font-size:.8rem}
 .btn.danger{color:var(--wine);border-color:var(--wine)}
-.btn:disabled{opacity:.5;cursor:default}
-:is(a,button,input,select,summary):focus-visible{outline:2px solid var(--rail);outline-offset:2px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--rail)}
+.btn:disabled{opacity:.4;cursor:default}
+.iconbtn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:34px;height:34px;border-radius:9px;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn:disabled{opacity:.3;cursor:default}
+.iconbtn.danger{color:var(--wine)}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--rail);outline-offset:2px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .next{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wine);margin-right:6px;vertical-align:middle;animation:pulse 1.8s ease-in-out infinite}
@@ -82,27 +88,35 @@ h3{font-size:1rem;margin:0}
 .timeline li.current{background:var(--wine-soft);border-radius:10px;padding-inline:8px;margin-inline:-8px;border-top-color:transparent}
 .timeline li.current + li{border-top-color:transparent}
 .timeline li.done .it-title{color:var(--muted)}
+.timeline.editing li{grid-template-columns:44px minmax(0,1fr) auto}
 .time{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--muted);font-size:.88rem;padding-top:1px}
 .it-title{font-weight:600;line-height:1.45}
-.it-note{color:var(--muted);font-size:.84rem;margin-top:2px}
-.it-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;font-size:.8rem}
+.it-note{color:var(--muted);font-size:.84rem;margin-top:2px;white-space:pre-line}
+.it-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:.82rem}
+.it-links button{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--rail);text-decoration:underline;cursor:pointer}
+.it-tools{display:flex;gap:4px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;max-width:76px}
+.map{display:block;width:100%;height:220px;border:0;border-radius:10px;margin-top:8px;background:var(--line)}
 .day{margin-block:22px;scroll-margin-top:12px}
 .day-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .day-head .d{font-family:var(--font-mono);font-weight:600;font-variant-numeric:tabular-nums}
 .day-head .c{font-family:var(--font-display);font-size:1.1rem;font-weight:700}
 .day.today .card{border-color:var(--wine)}
+.day-foot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .list{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.row > *{min-width:0}
+.row > *{min-width:0;overflow-wrap:anywhere}
 .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .big-num{font-family:var(--font-mono);font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1.2}
 .bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--wine)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:440px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2.stack-sm{grid-template-columns:1fr}}
 label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--muted);min-width:0}
-input,select,textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+label.check{flex-direction:row;align-items:center;gap:8px;font-size:.88rem;color:var(--ink)}
+label.check input{width:auto}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+textarea{min-height:70px;resize:vertical}
 .span2{grid-column:1 / -1}
 .exp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding-block:10px;border-top:1px solid var(--line)}
 .exp:first-child{border-top:0}
@@ -117,10 +131,30 @@ details summary{cursor:pointer;font-weight:600}
 .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .leg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding-block:12px;border-top:1px solid var(--line)}
 .leg:first-child{border-top:0}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:.85rem;z-index:9}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:.85rem;z-index:30;max-width:90vw;text-align:center}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:4}
+.seg a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.85rem}
+.ticket{padding-block:12px;border-top:1px solid var(--line)}
+.ticket:first-child{border-top:0;padding-top:0}
+.ticket .row{flex-wrap:wrap;column-gap:12px;row-gap:0}
+.ticket .price{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.88rem}
+.country-h{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.country-h .cur{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+.compare{width:100%;border-collapse:collapse;font-size:.85rem}
+.compare th,.compare td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare td.n{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+/* bottom sheet */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;
+  padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet h2{margin-bottom:12px}
+.sheet .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
+.stay-detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:.88rem;margin-top:8px}
+.stay-detail dt{color:var(--muted)}
+.stay-detail dd{margin:0;overflow-wrap:anywhere}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
-
 </head>
 <body>
 <div class="app">
@@ -134,248 +168,429 @@ details summary{cursor:pointer;font-weight:600}
       <div class="clock"><div class="lbl">台灣時間</div><div class="t" id="clk-tw">--:--</div></div>
     </div>
   </header>
-  <div id="simbar" hidden></div>
+  <div id="banners"></div>
   <main id="view"></main>
 </div>
-<div id="toast" class="toast" hidden></div>
+<div id="sheet-root"></div>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <nav class="tabs" aria-label="主選單">
   <a href="#now" data-tab="now"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>現在</a>
   <a href="#plan" data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>行程</a>
   <a href="#stay" data-tab="stay"><svg viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>住宿</a>
-  <a href="#move" data-tab="move"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".6"/><circle cx="14.5" cy="14" r=".6"/></svg>交通</a>
   <a href="#money" data-tab="money"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 10h18"/></svg>花費</a>
+  <a href="#more" data-tab="more"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M9 7v10" stroke-dasharray="2 2"/><path d="M13 12h5"/></svg>其他</a>
 </nav>
 
 <script>
-/* ============ 行程資料（之後要改行程，改這裡就好） ============ */
+/* =====================================================================
+   預設資料（第一次打開或「還原預設」時使用；之後的修改存在手機與 Google 試算表）
+   ===================================================================== */
 const COUNTRY={TW:{name:'台灣',cur:'TWD'},AT:{name:'奧地利',cur:'EUR'},CZ:{name:'捷克',cur:'CZK'},DE:{name:'德國',cur:'EUR'},CH:{name:'瑞士',cur:'CHF'},FR:{name:'法國',cur:'EUR'}};
-const MODE={flight:'飛機',car:'自駕',train:'火車',bus:'巴士',see:'景點',food:'用餐',stay:'住宿',event:'節慶',free:'自由'};
+const MODE={see:'景點',event:'節慶',food:'用餐',stay:'住宿',flight:'飛機',train:'火車',bus:'巴士',car:'自駕',free:'自由'};
 const EU='Europe/Paris', TW='Asia/Taipei';
-// [時間, 標題, 類型, 緯度, 經度, 備註]
-const DAYS=[
- {date:'2027-09-16',tz:TW,c:'TW',city:'台北',stay:null,items:[
-  ['20:30','前往桃園機場第二航廈','free',25.0777,121.2328,'長榮在第二航廈，商務艙可提早報到、使用貴賓室'],
-  ['23:30','BR61 起飛 → 維也納','flight',null,null,'起飛時間請以電子機票為準']]},
- {date:'2027-09-17',tz:EU,c:'AT',city:'維也納',stay:'vienna',items:[
-  ['06:30','抵達維也納機場','flight',48.1103,16.5697,'搭CAT機場快線約16分，或S7約25分進市區'],
-  ['09:00','飯店寄放行李','stay',null,null,''],
-  ['10:00','環城大道、史蒂芬大教堂','see',48.2085,16.3731,'市中心步行即可'],
-  ['14:00','回飯店入住、補眠調時差','stay',null,null,''],
-  ['18:30','近郊新酒館喝當季 Sturm','food',48.2569,16.3533,'Grinzing 一帶，搭 U4 轉 38 號電車約30分']]},
- {date:'2027-09-18',tz:EU,c:'AT',city:'維也納',stay:'vienna',items:[
-  ['09:00','美泉宮','see',48.1845,16.3122,'U4 Schönbrunn 站約20分，門票建議先預約'],
-  ['14:00','美景宮（克林姆《吻》）','see',48.1915,16.3809,'市中心搭電車 D 約15分'],
-  ['19:30','國家歌劇院或音樂會','event',48.2030,16.3690,'出發前查節目、預訂座位']]},
- {date:'2027-09-19',tz:EU,c:'AT',city:'維也納',stay:'vienna',items:[
-  ['09:30','霍夫堡、西西博物館','see',48.2066,16.3655,''],
-  ['13:00','納許市場午餐','food',48.1985,16.3638,'週日市場攤位較少，以餐廳為主'],
-  ['16:00','普拉特公園／維也納啤酒節','event',48.2166,16.3959,'Kaiser Wiesn 通常9月中下旬開幕，出發前確認'],
-  ['20:00','準備明天自駕：駕照、租車文件','free',null,null,'台灣駕照正本＋國際駕照']]},
- {date:'2027-09-20',tz:EU,c:'CZ',city:'自駕 第1天',stay:'telc',items:[
-  ['09:00','取車（維也納中央車站或機場）','car',48.1852,16.3762,'選自排車、告知要開往捷克、上網買捷克高速公路電子通行證'],
-  ['10:30','萊德尼采城堡','see',48.8000,16.8044,'開車約1小時15分；城堡旁有付費停車場；週一城堡內部可能休館，花園照常開放'],
-  ['14:00','米庫洛夫小鎮','see',48.8056,16.6378,'開車約20分；停城堡山下付費停車場'],
-  ['17:30','抵達泰爾奇、入住','stay',49.1842,15.4530,'開車約1小時40分；住有停車場的旅館'],
-  ['19:30','泰爾奇廣場夜景','see',49.1842,15.4530,'彩色房子廣場；開車的人不能喝酒']]},
- {date:'2027-09-21',tz:EU,c:'CZ',city:'自駕 第2天',stay:'prague',items:[
-  ['09:00','泰爾奇廣場晨間散步','see',49.1842,15.4530,''],
-  ['11:30','庫特納霍拉人骨教堂','see',49.9620,15.2886,'開車約1小時45分；教堂旁有付費停車場'],
-  ['13:30','聖巴巴拉教堂','see',49.9447,15.2633,'開車約10分'],
-  ['16:00','布拉格機場還車','car',50.1008,14.2600,'開車約1小時15分；布拉格市區不要開車'],
-  ['17:30','進市區、入住布拉格','stay',null,null,'機場搭車約30分']]},
- {date:'2027-09-22',tz:EU,c:'CZ',city:'布拉格',stay:'prague',items:[
-  ['09:00','舊城廣場、天文鐘','see',50.0875,14.4213,'整點有天文鐘報時'],
-  ['11:00','猶太區','see',50.0900,14.4183,'舊城廣場步行約5分'],
-  ['16:30','查理大橋','see',50.0865,14.4114,'傍晚光線最好，清晨人最少']]},
- {date:'2027-09-23',tz:EU,c:'CZ',city:'布拉格',stay:'prague',items:[
-  ['09:00','布拉格城堡、聖維特大教堂、黃金巷','see',50.0911,14.4016,'搭電車22號上山比較輕鬆'],
-  ['14:00','小城區散步','see',50.0880,14.4040,''],
-  ['18:00','佩特任山看夕陽','see',50.0833,14.3950,'小城區搭纜車上山約5分']]},
- {date:'2027-09-24',tz:EU,c:'CZ',city:'布拉格',stay:'prague',items:[
-  ['10:00','高堡','see',50.0645,14.4180,'地鐵C線約10分'],
-  ['15:00','伏爾塔瓦河遊船','see',50.0890,14.4150,''],
-  ['19:30','告別布拉格晚餐','food',null,null,'捷克啤酒＋摩拉維亞葡萄酒']]},
- {date:'2027-09-25',tz:EU,c:'CZ',city:'庫倫洛夫',stay:'ck',items:[
-  ['09:00','巴士往庫倫洛夫','bus',50.0700,14.4040,'Na Knížecí 巴士站出發，約3小時，先上網訂票'],
-  ['12:30','抵達、入住','stay',48.8106,14.3150,''],
-  ['15:00','聖瓦茨拉夫慶典','event',48.8106,14.3150,'2026年是9/26～28，2027年日期出發前確認']]},
- {date:'2027-09-26',tz:EU,c:'CZ',city:'庫倫洛夫',stay:'ck',items:[
-  ['10:00','庫倫洛夫城堡、斗篷橋','see',48.8127,14.3150,''],
-  ['14:00','城堡花園','see',48.8140,14.3100,''],
-  ['17:30','高處拍小鎮全景','see',48.8116,14.3152,'']]},
- {date:'2027-09-27',tz:EU,c:'AT',city:'哈修塔特',stay:'hallstatt',items:[
-  ['09:00','門到門接駁小巴往哈修塔特','bus',null,null,'約3小時，需提前預約'],
-  ['12:30','抵達、入住','stay',47.5622,13.6493,'鎮內禁止外來車輛'],
-  ['14:30','鹽礦纜車、天空步道觀景台','see',47.5600,13.6390,''],
-  ['18:00','湖邊散步','see',47.5622,13.6493,'遊客散去後最安靜']]},
- {date:'2027-09-28',tz:EU,c:'AT',city:'薩爾斯堡',stay:'salzburg',items:[
-  ['07:00','湖邊拍晨景','see',47.5622,13.6493,''],
-  ['10:00','前往薩爾斯堡','bus',null,null,'巴士／火車約2～2.5小時'],
-  ['14:00','米拉貝爾花園','see',47.8058,13.0418,''],
-  ['16:00','莫札特出生地、糧食胡同','see',47.8000,13.0433,'']]},
- {date:'2027-09-29',tz:EU,c:'AT',city:'薩爾斯堡（二選一）',stay:'salzburg',items:[
-  ['08:30','選項A：慕尼黑啤酒節一日遊','event',48.1316,11.5498,'火車約1.5小時；2027年約9/18～10/3，白天較不擠'],
-  ['08:30','選項B：鹽湖區自駕（沃夫岡湖、沙夫山）','car',47.7392,13.4486,'薩爾斯堡取車、當天還車，沒有跨國費用'],
-  ['20:00','回薩爾斯堡','stay',null,null,'']]},
- {date:'2027-09-30',tz:EU,c:'CH',city:'琉森',stay:'lucerne',items:[
-  ['09:00','火車：薩爾斯堡 → 蘇黎世 → 琉森','train',null,null,'約6小時，整天移動，帶點零食'],
-  ['15:30','抵達琉森、入住','stay',47.0502,8.3093,''],
-  ['17:30','卡貝爾橋、獅子紀念碑','see',47.0516,8.3075,'']]},
- {date:'2027-10-01',tz:EU,c:'CH',city:'琉森',stay:'lucerne',items:[
-  ['08:30','皮拉圖斯山（船＋齒軌火車上山）','see',46.9790,8.2550,'中國國慶長假開始，搭早班'],
-  ['16:00','琉森湖畔、舊城','see',47.0510,8.3060,'']]},
- {date:'2027-10-02',tz:EU,c:'CH',city:'格林德瓦',stay:'grindelwald',items:[
-  ['09:00','景觀列車：琉森 → 因特拉肯 → 格林德瓦','train',null,null,'約2.5小時'],
-  ['12:00','入住格林德瓦','stay',46.6242,8.0414,''],
-  ['13:30','菲斯特懸崖步道','see',46.6597,8.0547,'纜車約25分；當週查附近牛群下山活動']]},
- {date:'2027-10-03',tz:EU,c:'CH',city:'格林德瓦',stay:'grindelwald',items:[
-  ['07:30','少女峰','see',46.5475,7.9853,'艾格快線＋齒軌火車，搭最早班'],
-  ['13:30','梅利申 → 小夏戴克全景步道','see',46.6127,7.9406,'步行約1.5小時']]},
- {date:'2027-10-04',tz:EU,c:'CH',city:'策馬特',stay:'zermatt',items:[
-  ['09:00','火車往策馬特','train',null,null,'約3.5小時'],
-  ['13:00','入住策馬特','stay',46.0207,7.7491,''],
-  ['15:00','小鎮散步、拍馬特洪峰','see',46.0207,7.7491,'羅特洪峰纜車10月初可能已停駛']]},
- {date:'2027-10-05',tz:EU,c:'FR',city:'策馬特 → 巴黎',stay:'paris',items:[
-  ['06:30','葛納葛特觀景火車看日出','see',45.9837,7.7851,'約33分上山；利菲爾湖倒影'],
-  ['12:00','火車經洛桑轉 TGV 往巴黎','train',null,null,'約7小時'],
-  ['19:30','抵達巴黎、入住','stay',48.8443,2.3744,'']]},
- {date:'2027-10-06',tz:EU,c:'FR',city:'巴黎',stay:'paris',items:[
-  ['09:00','羅浮宮','see',48.8606,2.3376,'預約時段票'],
-  ['14:00','杜樂麗花園、塞納河','see',48.8635,2.3275,''],
-  ['16:00','聖母院','see',48.8530,2.3499,'']]},
- {date:'2027-10-07',tz:EU,c:'FR',city:'巴黎',stay:'paris',items:[
-  ['09:00','凡爾賽宮一整天','see',48.8049,2.1204,'RER C 約45分～1小時，門票預約']]},
- {date:'2027-10-08',tz:EU,c:'FR',city:'巴黎',stay:'paris',items:[
-  ['10:00','蒙馬特葡萄收穫節、聖心堂','event',48.8867,2.3431,'2026年是10/7～11，2027年日期出發前確認'],
-  ['15:00','奧賽美術館','see',48.8600,2.3266,'']]},
- {date:'2027-10-09',tz:EU,c:'FR',city:'巴黎',stay:'paris',items:[
-  ['11:00','收穫節大遊行、美食市集','event',48.8867,2.3431,''],
-  ['19:00','艾菲爾鐵塔、塞納河晚餐遊船','food',48.8584,2.2945,'蜜月告別晚餐']]},
- {date:'2027-10-10',tz:EU,c:'FR',city:'巴黎 → 台北',stay:null,items:[
-  ['07:30','出發往戴高樂機場','free',49.0097,2.5479,'RER B 或計程車約45分～1小時'],
-  ['11:20','BR88 起飛 → 台北','flight',null,null,'']]},
- {date:'2027-10-11',tz:TW,c:'TW',city:'台北',stay:null,items:[
-  ['07:00','抵達桃園機場','flight',25.0777,121.2328,'國慶補假，回家好好休息']]}
+const tzOf=c=>c==='TW'?TW:EU;
+// [時間, 標題, 類型, Google 地圖地點, 緯度, 經度, 備註]
+const RAW=[
+ ['2027-09-16','TW','台北',[
+  ['20:30','前往桃園機場第二航廈','free','Taoyuan International Airport Terminal 2',25.0777,121.2328,'長榮在第二航廈，商務艙可提早報到、使用貴賓室'],
+  ['23:30','BR61 起飛 → 維也納','flight','',null,null,'起飛時間請以電子機票為準']]],
+ ['2027-09-17','AT','維也納',[
+  ['06:30','抵達維也納機場','flight','Vienna International Airport',48.1103,16.5697,'S7 約25分進市區（一般車票＋機場區段）；CAT 機場快線16分但較貴'],
+  ['09:00','飯店寄放行李','stay','',null,null,''],
+  ['10:00','環城大道、史蒂芬大教堂','see',"St. Stephen's Cathedral, Vienna",48.2085,16.3731,'市中心步行即可'],
+  ['14:00','回飯店入住、補眠調時差','stay','',null,null,''],
+  ['18:30','近郊新酒館喝當季 Sturm','food','Grinzing, Vienna',48.2569,16.3533,'搭 U4 轉 38 號電車約30分']]],
+ ['2027-09-18','AT','維也納',[
+  ['09:00','美泉宮','see','Schönbrunn Palace',48.1845,16.3122,'U4 Schönbrunn 站約20分，門票建議先預約'],
+  ['14:00','美景宮（克林姆《吻》）','see','Upper Belvedere, Vienna',48.1915,16.3809,'市中心搭電車 D 約15分'],
+  ['19:30','國家歌劇院或音樂會','event','Vienna State Opera',48.2030,16.3690,'出發前查節目、預訂座位；站票演出前開賣，只要幾歐元']]],
+ ['2027-09-19','AT','維也納',[
+  ['09:30','霍夫堡、西西博物館','see','Sisi Museum, Hofburg, Vienna',48.2066,16.3655,''],
+  ['13:00','納許市場午餐','food','Naschmarkt, Vienna',48.1985,16.3638,'週日市場攤位較少，以餐廳為主'],
+  ['16:00','普拉特公園／維也納啤酒節','event','Prater, Vienna',48.2166,16.3959,'Kaiser Wiesn 通常9月中下旬開幕，出發前確認'],
+  ['20:00','準備明天自駕：駕照、租車文件','free','',null,null,'台灣駕照正本＋國際駕照']]],
+ ['2027-09-20','CZ','自駕 第1天',[
+  ['09:00','取車','car','Wien Hauptbahnhof',48.1852,16.3762,'選自排車、告知要開往捷克；上網買捷克高速公路電子通行證'],
+  ['10:30','萊德尼采城堡','see','Lednice Castle',48.8000,16.8044,'開車約1小時15分；城堡旁有付費停車場；週一城堡內部可能休館，花園照常開放'],
+  ['14:00','米庫洛夫小鎮','see','Mikulov Castle',48.8056,16.6378,'開車約20分；停城堡山下付費停車場'],
+  ['17:30','抵達泰爾奇、入住','stay','Telč',49.1842,15.4530,'開車約1小時40分；住有停車場的旅館'],
+  ['19:30','泰爾奇廣場夜景','see','Náměstí Zachariáše z Hradce, Telč',49.1842,15.4530,'彩色房子廣場；開車的人不能喝酒']]],
+ ['2027-09-21','CZ','自駕 第2天',[
+  ['09:00','泰爾奇廣場晨間散步','see','Náměstí Zachariáše z Hradce, Telč',49.1842,15.4530,''],
+  ['11:30','庫特納霍拉人骨教堂','see','Sedlec Ossuary',49.9620,15.2886,'開車約1小時45分；教堂旁有付費停車場'],
+  ['13:30','聖巴巴拉教堂','see',"St. Barbara's Church, Kutná Hora",49.9447,15.2633,'開車約10分'],
+  ['16:00','布拉格機場還車','car','Václav Havel Airport Prague',50.1008,14.2600,'開車約1小時15分；布拉格市區不要開車'],
+  ['17:30','進市區、入住布拉格','stay','',null,null,'119 公車＋地鐵約40分，用 90 分鐘票']]],
+ ['2027-09-22','CZ','布拉格',[
+  ['09:00','舊城廣場、天文鐘','see','Old Town Square, Prague',50.0875,14.4213,'整點有天文鐘報時'],
+  ['11:00','猶太區','see','Josefov, Prague',50.0900,14.4183,'舊城廣場步行約5分'],
+  ['16:30','查理大橋','see','Charles Bridge',50.0865,14.4114,'傍晚光線最好，清晨人最少']]],
+ ['2027-09-23','CZ','布拉格',[
+  ['09:00','布拉格城堡、聖維特大教堂、黃金巷','see','Prague Castle',50.0911,14.4016,'搭電車22號上山比較輕鬆'],
+  ['14:00','小城區散步','see','Malá Strana, Prague',50.0880,14.4040,''],
+  ['18:00','佩特任山看夕陽','see','Petřín Lookout Tower',50.0833,14.3950,'小城區搭纜車上山約5分']]],
+ ['2027-09-24','CZ','布拉格',[
+  ['10:00','高堡','see','Vyšehrad',50.0645,14.4180,'地鐵C線約10分'],
+  ['15:00','伏爾塔瓦河遊船','see','Prague Boats, Čechův most',50.0920,14.4170,''],
+  ['19:30','告別布拉格晚餐','food','',null,null,'捷克啤酒＋摩拉維亞葡萄酒']]],
+ ['2027-09-25','CZ','庫倫洛夫',[
+  ['09:00','巴士往庫倫洛夫','bus','Na Knížecí bus station, Prague',50.0700,14.4040,'約3小時，先上網訂票'],
+  ['12:30','抵達、入住','stay','Český Krumlov',48.8106,14.3150,''],
+  ['15:00','聖瓦茨拉夫慶典','event','Náměstí Svornosti, Český Krumlov',48.8106,14.3150,'2026年是9/26～28，2027年日期出發前確認']]],
+ ['2027-09-26','CZ','庫倫洛夫',[
+  ['10:00','庫倫洛夫城堡、斗篷橋','see','Český Krumlov Castle',48.8127,14.3150,''],
+  ['14:00','城堡花園','see','Castle Garden, Český Krumlov',48.8140,14.3100,''],
+  ['17:30','高處拍小鎮全景','see','Seminární zahrada, Český Krumlov',48.8116,14.3152,'']]],
+ ['2027-09-27','AT','哈修塔特',[
+  ['09:00','門到門接駁小巴往哈修塔特','bus','',null,null,'約3小時，需提前預約'],
+  ['12:30','抵達、入住','stay','Hallstatt',47.5622,13.6493,'鎮內禁止外來車輛'],
+  ['14:30','鹽礦纜車、天空步道觀景台','see','Hallstatt Skywalk',47.5600,13.6390,''],
+  ['18:00','湖邊散步','see','Hallstatt Marktplatz',47.5622,13.6493,'遊客散去後最安靜']]],
+ ['2027-09-28','AT','薩爾斯堡',[
+  ['07:00','湖邊拍晨景','see','Hallstatt Viewpoint',47.5622,13.6493,''],
+  ['10:00','前往薩爾斯堡','bus','',null,null,'巴士／火車約2～2.5小時'],
+  ['14:00','米拉貝爾花園','see','Mirabell Palace and Gardens',47.8058,13.0418,''],
+  ['16:00','莫札特出生地、糧食胡同','see',"Mozart's Birthplace",47.8000,13.0433,'']]],
+ ['2027-09-29','AT','薩爾斯堡（二選一）',[
+  ['08:30','選項A：慕尼黑啤酒節一日遊','event','Theresienwiese, Munich',48.1316,11.5498,'巴伐利亞邦票2人€44，平日9點後、只能搭區域列車，約2小時'],
+  ['08:30','選項B：鹽湖區自駕（沃夫岡湖、沙夫山）','car','St. Wolfgang im Salzkammergut',47.7392,13.4486,'薩爾斯堡取車、當天還車，沒有跨國費用'],
+  ['20:00','回薩爾斯堡','stay','',null,null,'']]],
+ ['2027-09-30','CH','琉森',[
+  ['09:00','火車：薩爾斯堡 → 蘇黎世 → 琉森','train','',null,null,'約6小時，整天移動，帶點零食'],
+  ['15:30','抵達琉森、入住','stay','Luzern',47.0502,8.3093,''],
+  ['17:30','卡貝爾橋、獅子紀念碑','see','Chapel Bridge, Lucerne',47.0516,8.3075,'']]],
+ ['2027-10-01','CH','琉森',[
+  ['08:30','皮拉圖斯山（船＋齒軌火車上山）','see','Pilatus Kulm',46.9790,8.2550,'中國國慶長假開始，搭早班'],
+  ['16:00','琉森湖畔、舊城','see','Lucerne Old Town',47.0510,8.3060,'']]],
+ ['2027-10-02','CH','格林德瓦',[
+  ['09:00','景觀列車：琉森 → 因特拉肯 → 格林德瓦','train','',null,null,'約2.5小時'],
+  ['12:00','入住格林德瓦','stay','Grindelwald',46.6242,8.0414,''],
+  ['13:30','菲斯特懸崖步道','see','Grindelwald First',46.6597,8.0547,'纜車約25分；當週查附近牛群下山活動']]],
+ ['2027-10-03','CH','格林德瓦',[
+  ['07:30','少女峰','see','Jungfraujoch',46.5475,7.9853,'艾格快線＋齒軌火車，搭最早班'],
+  ['13:30','梅利申 → 小夏戴克全景步道','see','Männlichen',46.6127,7.9406,'步行約1.5小時']]],
+ ['2027-10-04','CH','策馬特',[
+  ['09:00','火車往策馬特','train','',null,null,'約3.5小時'],
+  ['13:00','入住策馬特','stay','Zermatt',46.0207,7.7491,''],
+  ['15:00','小鎮散步、拍馬特洪峰','see','Zermatt Kirchbrücke',46.0207,7.7491,'羅特洪峰纜車10月初可能已停駛']]],
+ ['2027-10-05','FR','策馬特 → 巴黎',[
+  ['06:30','葛納葛特觀景火車看日出','see','Gornergrat',45.9837,7.7851,'約33分上山；利菲爾湖倒影'],
+  ['12:00','火車經洛桑轉 TGV 往巴黎','train','',null,null,'約7小時'],
+  ['19:30','抵達巴黎、入住','stay','Paris Gare de Lyon',48.8443,2.3744,'']]],
+ ['2027-10-06','FR','巴黎',[
+  ['09:00','羅浮宮','see','Louvre Museum',48.8606,2.3376,'預約時段票'],
+  ['14:00','杜樂麗花園、塞納河','see','Tuileries Garden',48.8635,2.3275,''],
+  ['16:00','聖母院','see','Notre-Dame de Paris',48.8530,2.3499,'']]],
+ ['2027-10-07','FR','巴黎',[
+  ['09:00','凡爾賽宮一整天','see','Palace of Versailles',48.8049,2.1204,'RER C 約45分～1小時，門票預約']]],
+ ['2027-10-08','FR','巴黎',[
+  ['10:00','蒙馬特葡萄收穫節、聖心堂','event','Sacré-Cœur, Paris',48.8867,2.3431,'2026年是10/7～11，2027年日期出發前確認'],
+  ['15:00','奧賽美術館','see',"Musée d'Orsay",48.8600,2.3266,'需預約時段']]],
+ ['2027-10-09','FR','巴黎',[
+  ['11:00','收穫節大遊行、美食市集','event','Montmartre, Paris',48.8867,2.3431,''],
+  ['19:00','艾菲爾鐵塔、塞納河晚餐遊船','food','Eiffel Tower',48.8584,2.2945,'蜜月告別晚餐']]],
+ ['2027-10-10','FR','巴黎 → 台北',[
+  ['07:30','出發往戴高樂機場','free','Charles de Gaulle Airport Terminal 1',49.0097,2.5479,'長榮在第一航廈；RER B 或計程車約45分～1小時'],
+  ['11:20','BR88 起飛 → 台北','flight','',null,null,'']]],
+ ['2027-10-11','TW','台北',[
+  ['07:00','抵達桃園機場','flight','Taoyuan International Airport Terminal 2',25.0777,121.2328,'國慶補假，回家好好休息']]]
 ];
-const STAYS=[
- {id:'vienna',city:'維也納',c:'AT',in:'2027-09-17',out:'2027-09-20',area:'內城一區或卡爾廣場附近（U1／U4沿線）',tip:'第一天清晨抵達，選可以提早寄放行李的飯店',q:'Vienna'},
- {id:'telc',city:'泰爾奇',c:'CZ',in:'2027-09-20',out:'2027-09-21',area:'廣場周邊、附停車場的旅館',tip:'廣場車位少，訂房時確認停車',q:'Telč'},
- {id:'prague',city:'布拉格',c:'CZ',in:'2027-09-21',out:'2027-09-25',area:'舊城或新城，靠近地鐵站',tip:'9/25要搭巴士，住 Na Knížecí 巴士站附近也方便',q:'Prague'},
- {id:'ck',city:'庫倫洛夫',c:'CZ',in:'2027-09-25',out:'2027-09-27',area:'舊城內河畔民宿',tip:'慶典期間房間少，要早訂',q:'Český Krumlov'},
- {id:'hallstatt',city:'哈修塔特',c:'AT',in:'2027-09-27',out:'2027-09-28',area:'鎮上湖景旅館',tip:'房間很少，越早訂越好',q:'Hallstatt'},
- {id:'salzburg',city:'薩爾斯堡',c:'AT',in:'2027-09-28',out:'2027-09-30',area:'中央車站附近',tip:'方便慕尼黑一日遊和9/30搭火車',q:'Salzburg'},
- {id:'lucerne',city:'琉森',c:'CH',in:'2027-09-30',out:'2027-10-02',area:'車站或湖畔',tip:'',q:'Lucerne'},
- {id:'grindelwald',city:'格林德瓦',c:'CH',in:'2027-10-02',out:'2027-10-04',area:'車站附近，看得到艾格峰北壁的房間',tip:'',q:'Grindelwald'},
- {id:'zermatt',city:'策馬特',c:'CH',in:'2027-10-04',out:'2027-10-05',area:'看得到馬特洪峰的房間',tip:'',q:'Zermatt'},
- {id:'paris',city:'巴黎',c:'FR',in:'2027-10-05',out:'2027-10-10',area:'瑪黑區或羅浮宮周邊（地鐵1號線沿線）',tip:'時裝週＋收穫節期間房價高，要早訂',q:'Paris'}
+const RAW_STAYS=[
+ ['vienna','維也納','2027-09-17','2027-09-20','內城一區或卡爾廣場附近（U1／U4沿線）','第一天清晨抵達，選可以提早寄放行李的飯店'],
+ ['telc','泰爾奇','2027-09-20','2027-09-21','廣場周邊、附停車場的旅館','廣場車位少，訂房時確認停車'],
+ ['prague','布拉格','2027-09-21','2027-09-25','舊城或新城，靠近地鐵站','9/25要搭巴士，住 Na Knížecí 巴士站附近也方便'],
+ ['ck','庫倫洛夫','2027-09-25','2027-09-27','舊城內河畔民宿','慶典期間房間少，要早訂'],
+ ['hallstatt','哈修塔特','2027-09-27','2027-09-28','鎮上湖景旅館','房間很少，越早訂越好'],
+ ['salzburg','薩爾斯堡','2027-09-28','2027-09-30','中央車站附近','方便慕尼黑一日遊和9/30搭火車'],
+ ['lucerne','琉森','2027-09-30','2027-10-02','車站或湖畔',''],
+ ['grindelwald','格林德瓦','2027-10-02','2027-10-04','車站附近，看得到艾格峰北壁的房間',''],
+ ['zermatt','策馬特','2027-10-04','2027-10-05','看得到馬特洪峰的房間',''],
+ ['paris','巴黎','2027-10-05','2027-10-10','瑪黑區或羅浮宮周邊（地鐵1號線沿線）','時裝週＋收穫節期間房價高，要早訂']
 ];
-const LEGS=[
- {date:'2027-09-16',mode:'flight',from:'台北',to:'維也納',dur:'約13小時',info:'BR61 商務艙（已訂）',status:'done'},
- {date:'2027-09-20',mode:'car',from:'維也納',to:'萊德尼采 → 米庫洛夫 → 泰爾奇',dur:'共約3小時15分',info:'自排車、跨境許可、捷克電子通行證',book:'出發前2～3個月比價訂車'},
- {date:'2027-09-21',mode:'car',from:'泰爾奇',to:'庫特納霍拉 → 布拉格機場還車',dur:'共約3小時',info:'跨國還車費依租車公司而定'},
- {date:'2027-09-25',mode:'bus',from:'布拉格',to:'庫倫洛夫',dur:'約3小時',info:'RegioJet 或 FlixBus',book:'出發前1個月',url:'https://regiojet.com'},
- {date:'2027-09-27',mode:'bus',from:'庫倫洛夫',to:'哈修塔特',dur:'約3小時',info:'門到門接駁小巴，飯店接送',book:'出發前1～2個月預約'},
- {date:'2027-09-28',mode:'train',from:'哈修塔特',to:'薩爾斯堡',dur:'約2～2.5小時',info:'巴士＋火車',url:'https://www.oebb.at'},
- {date:'2027-09-30',mode:'train',from:'薩爾斯堡',to:'蘇黎世 → 琉森',dur:'約6小時',info:'ÖBB Railjet 到蘇黎世，再轉瑞士國鐵',book:'早鳥票約6個月前開賣',url:'https://www.oebb.at'},
- {date:'2027-10-02',mode:'train',from:'琉森',to:'因特拉肯 → 格林德瓦',dur:'約2.5小時',info:'瑞士旅行通行證可搭',url:'https://www.sbb.ch'},
- {date:'2027-10-04',mode:'train',from:'格林德瓦',to:'策馬特',dur:'約3.5小時',info:'瑞士旅行通行證可搭',url:'https://www.sbb.ch'},
- {date:'2027-10-05',mode:'train',from:'策馬特',to:'洛桑 → 巴黎',dur:'約7小時',info:'TGV Lyria 不含在瑞士通行證內',book:'越早買越便宜',url:'https://www.tgv-lyria.com'},
- {date:'2027-10-10',mode:'flight',from:'巴黎',to:'台北',dur:'11:20 → 隔天07:00',info:'BR88 商務艙（已訂）',status:'done'}
-];
-const EVENTS=[
- {when:'9月中下旬起',name:'維也納啤酒節 Kaiser Wiesn',where:'維也納 普拉特公園',day:'2027-09-19'},
- {when:'約 9/18～10/3',name:'慕尼黑啤酒節（順遊）',where:'從薩爾斯堡火車1.5小時',day:'2027-09-29'},
- {when:'約 9/25～28',name:'聖瓦茨拉夫慶典',where:'庫倫洛夫',day:'2027-09-25'},
- {when:'9月中～10月初週末',name:'牛群下山節 Alpabzug',where:'少女峰區附近山村',day:'2027-10-02'},
- {when:'約 10/6～10',name:'蒙馬特葡萄收穫節',where:'巴黎 蒙馬特',day:'2027-10-08'}
-];
-const TRIP_START='2027-09-16', TRIP_END='2027-10-11';
+function defaultTrip(){
+  return {
+    days:RAW.map(([date,c,city,items],di)=>({date,c,city,items:items.map((x,ii)=>({id:`d${di}i${ii}`,t:x[0],title:x[1],mode:x[2],place:x[3],url:'',lat:x[4],lng:x[5],note:x[6]}))})),
+    stays:RAW_STAYS.map(([id,city,inD,outD,area,tip])=>({id,city,in:inD,out:outD,area,tip,booked:null}))
+  };
+}
 
-/* ============ 工具 ============ */
+/* ---------- 其他頁：票券、節慶、優惠（價格為2026年資料，2027年可能調整） ---------- */
+const TICKETS=[
+ {c:'AT',items:[
+  {name:'維也納 24 小時票（24 Stunden WIEN）',price:'€9.70 起',tag:'推薦',tagc:'good',use:'9/17～9/19 每天一張，或改買 7 日票比較',note:'2026年起 48、72 小時票停售。單程票 €3.20（App 買 €3）。用 WienMobil App 購買最方便。',url:'https://www.wienerlinien.at'},
+  {name:'機場進市區：S7 或 CAT',price:'S7 約 €4.5 / CAT 約 €15',tag:'選 S7',tagc:'good',use:'9/17 清晨抵達',note:'S7 約25分、CAT 約16分。差不到10分鐘，搭 S7 省很多。',url:'https://www.oebb.at'},
+  {name:'ÖBB 早鳥票（Sparschiene）',price:'早買便宜',tag:'推薦',tagc:'good',use:'9/30 薩爾斯堡 → 蘇黎世',note:'約6個月前開賣，越晚越貴，綁定班次不能改。',url:'https://www.oebb.at'},
+  {name:'Salzburg Card 薩爾斯堡卡',price:'24 小時約 €30 起',tag:'看情況',tagc:'warn',use:'只在城區玩的那天',note:'含景點門票和市區交通。9/28 下午才到、9/29 去慕尼黑或鹽湖區的話，用不太到。',url:'https://www.salzburg.info'},
+  {name:'奧地利高速公路通行證（Vignette）',price:'10 日約 €13',tag:'租車附',tagc:'plain',use:'自駕',note:'在奧地利租的車通常已附，取車時確認。',url:'https://www.asfinag.at'}]},
+ {c:'CZ',items:[
+  {name:'布拉格 72 小時票',price:'CZK 340（App）',tag:'推薦',tagc:'good',use:'9/22～9/24',note:'用 PID Lítačka App 買最便宜（紙本 CZK 350）。24 小時票 CZK 140、30 分鐘 CZK 36、90 分鐘 CZK 46。App 啟動後等1分鐘再上車。',url:'https://pid.cz/en/'},
+  {name:'機場進市區：119 公車＋地鐵',price:'CZK 46～50（90 分鐘票）',tag:'推薦',tagc:'good',use:'9/21 還車後',note:'119 到 Nádraží Veleslavín 轉地鐵A線。AE 機場巴士 CZK 200 不划算。',url:'https://pid.cz/en/travel-information/airport-and-stations/'},
+  {name:'捷克高速公路電子通行證（e-dálnice）',price:'10 日券',tag:'自駕必買',tagc:'wine',use:'9/20～9/21 自駕',note:'奧地利租的車沒有附捷克通行證，進捷克前上官網買，輸入車牌即可。',url:'https://edalnice.cz/en/'},
+  {name:'布拉格 → 庫倫洛夫巴士',price:'早訂便宜',tag:'推薦',tagc:'good',use:'9/25',note:'RegioJet 或 FlixBus，約3小時。',url:'https://regiojet.com'},
+  {name:'庫倫洛夫 → 哈修塔特接駁小巴',price:'依業者報價',tag:'需預約',tagc:'warn',use:'9/27',note:'門到門、飯店接送，約3小時。出發前1～2個月預約。',url:''}]},
+ {c:'DE',items:[
+  {name:'巴伐利亞邦票（Bayern-Ticket）',price:'2 人 €44',tag:'選項A推薦',tagc:'good',use:'9/29 慕尼黑一日遊',note:'平日早上9點後有效到隔天凌晨3點，只能搭區域列車（不能搭 Railjet、EC），可從薩爾斯堡上車。單程約2小時。',url:'https://www.bahn.de'}]},
+ {c:'CH',items:[
+  {name:'瑞士半價卡（Half Fare Card）',price:'CHF 150',tag:'這趟較划算',tagc:'good',use:'9/30～10/5',note:'一個月內火車、遊船、多數登山交通都打5折。依這趟行程粗估，比6日通行證每人省約 CHF 100 以上（見下方比較）。',url:'https://www.sbb.ch'},
+  {name:'瑞士旅行通行證 6 日（Swiss Travel Pass）',price:'CHF 399（二等艙）',tag:'看情況',tagc:'warn',use:'9/30～10/5',note:'火車、遊船、市區交通全包；登山交通多數5折，少女峰約75折。適合不想每段買票、或行程有加點的人。',url:'https://www.sbb.ch'},
+  {name:'TGV Lyria（瑞士 → 巴黎）',price:'早買便宜',tag:'推薦',tagc:'good',use:'10/5',note:'不含在瑞士通行證內，約3～6個月前開賣，越早越便宜。',url:'https://www.tgv-lyria.com'}]},
+ {c:'FR',items:[
+  {name:'Navigo 週票（Navigo Découverte）',price:'€32.40＋卡片 €5',tag:'推薦',tagc:'good',use:'10/5～10/10',note:'固定週一到週日有效，2027年 10/4～10/10 剛好涵蓋整段巴黎，含凡爾賽和 10/10 去戴高樂機場。需要一張大頭照，車站櫃台辦卡。',url:'https://www.iledefrance-mobilites.fr/en'},
+  {name:'地鐵單程票',price:'€2.55',tag:'參考',tagc:'plain',use:'',note:'機場到市區單程 €14。一日票 €12.30（不含機場）。',url:'https://www.iledefrance-mobilites.fr/en'},
+  {name:'巴黎博物館通行證（Paris Museum Pass）',price:'2／4／6 日',tag:'看情況',tagc:'warn',use:'10/6～10/9',note:'含羅浮宮、奧賽、凡爾賽宮、聖禮拜堂等，但仍要另外預約時段。排了3個以上博物館才划算，出發前用官網價格算一下。',url:'https://www.parismuseumpass.fr'}]}
+];
+const SWISS_COMPARE=[
+ ['薩爾斯堡 → 蘇黎世（瑞士境內段）',45],['蘇黎世 → 琉森',26],['皮拉圖斯山',84],['琉森 → 因特拉肯 → 格林德瓦',44],
+ ['菲斯特纜車',72],['少女峰（格林德瓦出發）',202],['格林德瓦 → 策馬特',100],['葛納葛特',102],['策馬特 → 洛桑',90]];
+const EVENTS=[
+ {when:'9月中下旬起',name:'維也納啤酒節 Kaiser Wiesn',where:'維也納 普拉特公園',day:'2027-09-19',note:'奧地利版的慕尼黑啤酒節，穿傳統服的人很多'},
+ {when:'約 9/18～10/3',name:'慕尼黑啤酒節',where:'從薩爾斯堡火車約2小時',day:'2027-09-29',note:'大帳篷不用門票，平日白天比較不擠'},
+ {when:'約 9/25～28',name:'聖瓦茨拉夫慶典',where:'庫倫洛夫',day:'2027-09-25',note:'9/28 也是捷克國定假日，部分商店休息'},
+ {when:'9月中～10月初週末',name:'牛群下山節 Alpabzug',where:'少女峰區附近山村',day:'2027-10-02',note:'日期依天氣調整，當週查瑞士觀光局 Alpine festivals'},
+ {when:'約 10/2（六）',name:'維也納博物館長夜',where:'維也納（已離開）',day:'',note:'參考：一張票逛遍博物館，這趟時間對不上'},
+ {when:'約 10/6～10',name:'蒙馬特葡萄收穫節',where:'巴黎 蒙馬特',day:'2027-10-08',note:'大遊行、品酒步道、閉幕舞會，免費參加'}
+];
+const DEALS=[
+ {name:'Klook／KKday 折扣碼',body:'少女峰、皮拉圖斯山、凡爾賽宮導覽、塞納河遊船常有新會員或銀行聯名折扣。下單前先搜尋「Klook 折扣碼」比價，並跟官網價格比較。'},
+ {name:'信用卡海外消費',body:'歐洲刷卡用匯豐旅人卡累積哩程；注意約1.5%海外手續費。部分商家會問要刷台幣還是當地貨幣，一律選當地貨幣（歐元、克朗、法郎），用台幣結帳匯率較差。'},
+ {name:'信用卡附加權益',body:'確認匯豐旅人卡是否含免費機場接送，可用在 9/16 去桃園機場、10/11 回家。旅平險、不便險也記得用有附加保險的卡刷機票或另外投保。'},
+ {name:'蜜月禮遇',body:'訂房時在備註寫「Honeymoon」，入住時再提一次。很多飯店會免費升等房型、送香檳或甜點；餐廳訂位也可以備註。'},
+ {name:'退稅門檻（同一店家同一天）',body:'奧地利 €75.01、捷克 CZK 2,001、法國 €100.01、瑞士 CHF 300。歐盟國家的退稅在最後離境的戴高樂機場一次辦；瑞士要在離開瑞士時辦。'},
+ {name:'早鳥交通票',body:'ÖBB、TGV Lyria、RegioJet 都是越早買越便宜，大約 3～6 個月前開賣。把開賣日記到行事曆。'},
+ {name:'網路 eSIM',body:'很多「歐洲方案」不含瑞士。買的時候確認有包含瑞士，或買全歐方案。'}
+];
+
+/* =====================================================================
+   工具
+   ===================================================================== */
 const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('hm_'+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem('hm_'+k,JSON.stringify(v))}catch(e){}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function partsIn(tz,d){const o={};new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=p.value);
   return {y:+o.year,mo:+o.month,d:+o.day,h:+o.hour%24,m:+o.minute,s:+o.second,date:`${o.year}-${o.month}-${o.day}`}}
-function zonedToUtc(date,time,tz){const [y,mo,d]=date.split('-').map(Number),[h,mi]=time.split(':').map(Number);const g=Date.UTC(y,mo-1,d,h,mi);const p=partsIn(tz,new Date(g));return g-(Date.UTC(p.y,p.mo-1,p.d,p.h,p.m)-g)}
+function zonedToUtc(date,time,tz){const [y,mo,d]=date.split('-').map(Number),[h,mi]=(time||'00:00').split(':').map(Number);const g=Date.UTC(y,mo-1,d,h,mi);const p=partsIn(tz,new Date(g));return g-(Date.UTC(p.y,p.mo-1,p.d,p.h,p.m)-g)}
 const WD='日一二三四五六';
 function fmtDate(s){const [y,m,d]=s.split('-').map(Number);const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return `${m}/${d}（${WD[w]}）`}
 const pad=n=>String(n).padStart(2,'0');
 function dur(ms){const m=Math.max(0,Math.round(ms/60000));if(m<60)return m+' 分';const h=Math.floor(m/60);if(h<48)return h+' 小時 '+(m%60)+' 分';return Math.floor(h/24)+' 天'}
-function mapLink(lat,lng,label){return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
-function navLink(lat,lng){const o=gps?`&origin=${gps.lat},${gps.lng}`:'';return `https://www.google.com/maps/dir/?api=1${o}&destination=${lat},${lng}&travelmode=transit`}
-function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2200)}
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2400)}
+const timeHM=ms=>new Date(ms).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
 
-const ITEMS=[];DAYS.forEach((d,di)=>d.items.forEach((it,ii)=>ITEMS.push({di,ii,t:it[0],title:it[1],mode:it[2],lat:it[3],lng:it[4],note:it[5],ts:zonedToUtc(d.date,it[0],d.tz)})));
+/* ---------- Google 地圖 ---------- */
+const placeQuery=x=>x.place||'';
+function mapsUrl(x){if(x.url)return x.url;const q=placeQuery(x);if(q)return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);if(x.lat!=null)return `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`;return ''}
+function navUrl(x){const q=placeQuery(x)||(x.lat!=null?`${x.lat},${x.lng}`:'');if(!q)return '';return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=transit'}
+function embedUrl(x){const q=placeQuery(x)||(x.lat!=null?`${x.lat},${x.lng}`:'');return q?'https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&hl=zh-TW&output=embed':''}
+function dayRouteUrl(day){const pts=day.items.filter(x=>placeQuery(x)).map(placeQuery);const uniq=pts.filter((p,i)=>p!==pts[i-1]);if(uniq.length<2)return '';
+  const o=uniq[0],d=uniq[uniq.length-1],w=uniq.slice(1,-1).slice(0,8);return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')}
+function coordsFromUrl(u){if(!u)return null;const pats=[/@(-?\d+\.\d+),(-?\d+\.\d+)/,/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,/[?&](?:q|query|ll|destination|center)=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/];
+  for(const p of pats){const m=u.match(p);if(m)return {lat:+m[1],lng:+m[2]}}return null}
+async function geocode(q){try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=zh-TW&q='+encodeURIComponent(q));const j=await r.json();if(j&&j[0])return {lat:+j[0].lat,lng:+j[0].lon}}catch(e){}return null}
 
-/* ============ 時間（含預覽模式） ============ */
+/* =====================================================================
+   狀態：行程（含住宿）＋ 同步
+   ===================================================================== */
+let settings=Object.assign({url:'',key:'',names:['先生','太太'],rates:{EUR:37,CZK:1.5,CHF:40,TWD:1}},store.get('settings',{}));
+let trip=store.get('trip2',null);
+if(!trip||!trip.data||!trip.data.days)trip={data:defaultTrip(),updatedAt:0,base:null,dirty:false};
+let conflict=null; // {data, updatedAt}
+let tripSync={busy:false,err:'',last:null};
+const T=()=>trip.data;
+function saveTripLocal(){store.set('trip2',trip)}
+function changed(msg){trip.updatedAt=Date.now();trip.dirty=true;saveTripLocal();rebuildIndex();if(msg)toast(msg);schedulePush()}
+let pushTimer=null;function schedulePush(){if(!settings.url)return;clearTimeout(pushTimer);pushTimer=setTimeout(()=>pushTrip(false),1200)}
+
+async function api(params,payload){
+  if(!settings.url)throw new Error('尚未設定同步網址');
+  if(!payload){const q=Object.entries(Object.assign({key:settings.key},params)).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+    const r=await fetch(settings.url+(settings.url.includes('?')?'&':'?')+q);return r.json()}
+  const r=await fetch(settings.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:settings.key},payload))});return r.json()}
+async function pushTrip(force){
+  if(!settings.url)return;if(tripSync.busy){schedulePush();return}
+  tripSync.busy=true;tripSync.err='';renderBanners();
+  if(!trip.updatedAt)trip.updatedAt=Date.now();
+  const sentAt=trip.updatedAt;let again=false;
+  try{const r=await api(null,{action:'saveTrip',trip:trip.data,updatedAt:sentAt,base:force?null:trip.base});
+    if(r.error)throw new Error(r.error);
+    if(r.conflict){conflict={data:r.trip,updatedAt:r.updatedAt}}
+    else{trip.base=r.updatedAt;trip.dirty=trip.updatedAt!==sentAt;again=trip.dirty;saveTripLocal();tripSync.last=Date.now();conflict=null}
+  }catch(e){tripSync.err=String(e.message||e)}
+  tripSync.busy=false;renderBanners();if(again)pushTrip(false)}
+async function pullTrip(){
+  if(!settings.url||tripSync.busy||sheetOpen())return;tripSync.busy=true;tripSync.err='';
+  try{const r=await api({action:'trip'});if(r.error)throw new Error(r.error);
+    tripSync.busy=false;
+    if(!r.trip){await pushTrip(true);return}
+    if(r.updatedAt===trip.base){if(trip.dirty)await pushTrip(false)}
+    else if(!trip.dirty){trip={data:r.trip,updatedAt:r.updatedAt,base:r.updatedAt,dirty:false};saveTripLocal();rebuildIndex();render()}
+    else conflict={data:r.trip,updatedAt:r.updatedAt};
+    tripSync.last=Date.now();
+  }catch(e){tripSync.err=String(e.message||e);tripSync.busy=false}
+  renderBanners()}
+function resolveConflict(useRemote){
+  if(!conflict)return;
+  if(useRemote){trip={data:conflict.data,updatedAt:conflict.updatedAt,base:conflict.updatedAt,dirty:false};saveTripLocal();conflict=null;rebuildIndex();render();toast('已載入最新版本')}
+  else{conflict=null;pushTrip(true).then(()=>toast('已用你的版本覆蓋'))}
+  renderBanners()}
+
+/* ---------- 時間軸索引 ---------- */
+let ITEMS=[];
+function rebuildIndex(){ITEMS=[];T().days.forEach((d,di)=>{const tz=tzOf(d.c);let prev=zonedToUtc(d.date,'00:00',tz);
+  d.items.forEach((it,ii)=>{const ts=it.t?zonedToUtc(d.date,it.t,tz):prev;prev=ts;ITEMS.push({di,ii,it,ts})})})}
+rebuildIndex();
 let simOffset=null;try{const v=sessionStorage.getItem('hm_sim');if(v)simOffset=+v}catch(e){}
 const now=()=>Date.now()+(simOffset||0);
 function status(t=now()){
-  if(t<ITEMS[0].ts)return {phase:'pre'};
-  let i=-1;for(let k=0;k<ITEMS.length;k++)if(ITEMS[k].ts<=t)i=k;
-  const last=ITEMS[ITEMS.length-1];if(t>last.ts+12*3600e3)return {phase:'post'};
-  const cur=ITEMS[i];const same=ITEMS.filter(x=>x.ts===cur.ts&&x.di===cur.di);
-  const next=ITEMS.slice(i+1).find(x=>x.ts>cur.ts);
+  const sorted=[...ITEMS].sort((a,b)=>a.ts-b.ts||a.di-b.di||a.ii-b.ii);
+  if(!sorted.length||t<sorted[0].ts)return {phase:'pre',first:sorted[0]};
+  const last=sorted[sorted.length-1];if(t>last.ts+12*3600e3)return {phase:'post'};
+  let cur=null;sorted.forEach(x=>{if(x.ts<=t)cur=x});
+  const same=sorted.filter(x=>x.ts===cur.ts&&x.di===cur.di);
+  const next=sorted.find(x=>x.ts>cur.ts);
   return {phase:'trip',cur,same,next,day:cur.di};
 }
+function stayFor(date){return T().stays.filter(s=>s.in<=date&&date<s.out).sort((a,b)=>(b.booked?1:0)-(a.booked?1:0))[0]||null}
+
 function tick(){const d=new Date(now());const e=partsIn(EU,d),w=partsIn(TW,d);
   $('#clk-eu').textContent=`${pad(e.h)}:${pad(e.m)}:${pad(e.s)}`;$('#clk-tw').textContent=`${e.mo===w.mo&&e.d===w.d?'':w.mo+'/'+w.d+' '}${pad(w.h)}:${pad(w.m)}`}
-function renderSimbar(){const el=$('#simbar');if(simOffset==null){el.hidden=true;el.className='';return}
-  const p=partsIn(EU,new Date(now()));el.hidden=false;el.className='simbar';
-  el.innerHTML=`<span>預覽模式：顯示歐洲時間 ${p.mo}/${p.d} ${pad(p.h)}:${pad(p.m)} 的樣子</span><button class="btn small" id="sim-off">回到現在</button>`;
-  $('#sim-off').onclick=()=>setSim(null)}
-function setSim(local){ // local: 'YYYY-MM-DDTHH:MM' 歐洲時間
+function renderBanners(){let h='';
+  if(simOffset!=null){const p=partsIn(EU,new Date(now()));h+=`<div class="banner warn"><span>預覽模式：顯示歐洲時間 ${p.mo}/${p.d} ${pad(p.h)}:${pad(p.m)} 的樣子</span><button class="btn small" data-act="sim-off">回到現在</button></div>`}
+  if(conflict)h+=`<div class="banner wine"><span>另一支手機在 ${timeHM(conflict.updatedAt)} 改過行程，跟你的修改不一樣。要用哪個版本？</span><span class="btnrow"><button class="btn small" data-act="use-remote">用對方的</button><button class="btn small" data-act="use-mine">用我的</button></span></div>`;
+  $('#banners').innerHTML=h;
+  const b=$('[data-act="sim-off"]');if(b)b.onclick=()=>setSim(null);
+  const r=$('[data-act="use-remote"]');if(r)r.onclick=()=>resolveConflict(true);
+  const m=$('[data-act="use-mine"]');if(m)m.onclick=()=>resolveConflict(false);
+  const st=$('#trip-sync');if(st)st.innerHTML=tripSyncText()}
+function tripSyncText(){if(!settings.url)return '修改只存在這支手機。到「其他 → 同步設定」接上 Google 試算表，太太才看得到。';
+  if(tripSync.busy)return '同步中…';if(tripSync.err)return '同步失敗：'+esc(tripSync.err);
+  if(trip.dirty)return '有修改等待同步';return tripSync.last?'已和雲端同步 '+timeHM(tripSync.last):'已設定同步'}
+function setSim(local){
   if(!local){simOffset=null;try{sessionStorage.removeItem('hm_sim')}catch(e){}}
   else{const [d,t]=local.split('T');simOffset=zonedToUtc(d,t,EU)-Date.now();try{sessionStorage.setItem('hm_sim',String(simOffset))}catch(e){}}
-  renderSimbar();tick();render()}
+  renderBanners();tick();render()}
 
-/* ============ GPS ============ */
+/* ---------- GPS ---------- */
 let gps=null,gpsMsg='';
 function haversine(a,b,c,d){const R=6371,r=x=>x*Math.PI/180;const dl=r(c-a),dn=r(d-b);const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function locate(){if(!navigator.geolocation){gpsMsg='這個瀏覽器不支援定位';render();return}
   gpsMsg='定位中…';render();
   navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()};gpsMsg='';render()},
-   err=>{gpsMsg=err.code===1?'沒有定位權限。請在瀏覽器設定允許這個網站使用位置，再按一次。':'暫時抓不到位置，請稍後再試。';render()},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+   err=>{gpsMsg=err.code===1?'沒有定位權限。iPhone 到「設定 → 隱私權與安全性 → 定位服務 → Safari 網站」改成「使用 App 期間」，再按一次。':'暫時抓不到位置，請稍後再試。';render()},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 function gpsCard(st){
   let body='';
-  if(gps){const pts=ITEMS.filter(x=>x.lat!=null);let best=null;pts.forEach(x=>{const dd=haversine(gps.lat,gps.lng,x.lat,x.lng);if(!best||dd<best.d)best={x,d:dd}});
-    const near=best&&best.d<1.5;
-    body+=`<p style="margin:0">${near?`你們在 <b>${esc(best.x.title)}</b> 附近（約 ${best.d<1?Math.round(best.d*1000)+' 公尺':best.d.toFixed(1)+' 公里'}）`:`離最近的行程地點 <b>${esc(best.x.title)}</b> 約 ${best.d.toFixed(best.d<10?1:0)} 公里`}</p>
-      <p class="small muted" style="margin:4px 0 0">座標 ${gps.lat.toFixed(4)}, ${gps.lng.toFixed(4)} · 精準度約 ${Math.round(gps.acc)} 公尺 · ${new Date(gps.at).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})} 更新</p>
-      <div class="btnrow" style="margin-top:10px"><a class="btn small" target="_blank" rel="noopener" href="${mapLink(gps.lat,gps.lng)}">在 Google 地圖看我的位置</a>
-      ${st&&st.next&&st.next.lat!=null?`<a class="btn small" target="_blank" rel="noopener" href="${navLink(st.next.lat,st.next.lng)}">導航到下一站</a>`:''}</div>`}
-  else body+=`<p class="small muted" style="margin:0">按下按鈕，用手機定位找出你們離哪個行程地點最近，並可直接開 Google 地圖導航。</p>`;
+  if(gps){const pts=ITEMS.filter(x=>x.it.lat!=null);let best=null;pts.forEach(x=>{const dd=haversine(gps.lat,gps.lng,x.it.lat,x.it.lng);if(!best||dd<best.d)best={x,d:dd}});
+    if(best){const near=best.d<1.5;
+      body+=`<p style="margin:0">${near?`你們在 <b>${esc(best.x.it.title)}</b> 附近（約 ${best.d<1?Math.round(best.d*1000)+' 公尺':best.d.toFixed(1)+' 公里'}）`:`離最近的行程地點 <b>${esc(best.x.it.title)}</b> 約 ${best.d.toFixed(best.d<10?1:0)} 公里`}</p>`}
+    body+=`<p class="small muted" style="margin:4px 0 0">精準度約 ${Math.round(gps.acc)} 公尺 · ${timeHM(gps.at)} 更新</p>
+      <iframe class="map" loading="lazy" title="我的位置" src="https://maps.google.com/maps?q=${gps.lat},${gps.lng}&z=15&hl=zh-TW&output=embed"></iframe>
+      <div class="btnrow" style="margin-top:10px"><a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${gps.lat},${gps.lng}">在 Google 地圖開啟</a>
+      ${st&&st.next&&navUrl(st.next.it)?`<a class="btn small" target="_blank" rel="noopener" href="${navUrl(st.next.it)}">導航到下一站</a>`:''}</div>`}
+  else body+=`<p class="small muted" style="margin:0">用手機定位，找出你們離哪個行程地點最近，並顯示在 Google 地圖上。</p>`;
   if(gpsMsg)body+=`<p class="notice warn" style="margin:10px 0 0">${esc(gpsMsg)}</p>`;
   return `<section><div class="card"><div class="row"><h2 style="margin:0">我在哪裡</h2><button class="btn small primary" id="btn-gps">${gps?'重新定位':'定位我'}</button></div><div style="margin-top:10px">${body}</div></div></section>`}
 
-/* ============ 畫面：現在 ============ */
-function itemLinks(x){const l=[];if(x.lat!=null){l.push(`<a target="_blank" rel="noopener" href="${mapLink(x.lat,x.lng)}">地圖</a>`);l.push(`<a target="_blank" rel="noopener" href="${navLink(x.lat,x.lng)}">導航</a>`)}return l.length?`<div class="it-links">${l.join('')}</div>`:''}
-function timelineHTML(di,st){const d=DAYS[di];const t=now();
-  return `<ul class="timeline">${d.items.map((it,ii)=>{const x=ITEMS.find(z=>z.di===di&&z.ii===ii);
-   const isCur=st&&st.phase==='trip'&&st.same.includes(x);const done=!isCur&&x.ts<=t&&st&&st.phase!=='pre';
-   return `<li class="${isCur?'current':done?'done':''}"><div class="time">${it[0]}</div><div><div class="it-title">${isCur?'<span class="dot" aria-hidden="true"></span>':''}${esc(it[1])}</div>
-    <div class="chips" style="margin-top:3px"><span class="chip ${it[2]==='event'?'wine':''}">${MODE[it[2]]}</span></div>
-    ${it[5]?`<div class="it-note">${esc(it[5])}</div>`:''}${itemLinks(x)}</div></li>`}).join('')}</ul>`}
-function stayById(id){return STAYS.find(s=>s.id===id)}
+/* =====================================================================
+   共用：行程項目
+   ===================================================================== */
+const openMaps=new Set();
+function itemLinks(it,withEmbed){const l=[];const m=mapsUrl(it),n=navUrl(it);
+  if(m)l.push(`<a target="_blank" rel="noopener" href="${esc(m)}">Google 地圖</a>`);
+  if(n)l.push(`<a target="_blank" rel="noopener" href="${esc(n)}">導航</a>`);
+  if(withEmbed&&embedUrl(it))l.push(`<button type="button" data-map="${esc(it.id)}">${openMaps.has(it.id)?'收起地圖':'看地圖'}</button>`);
+  return (l.length?`<div class="it-links">${l.join('')}</div>`:'')+(withEmbed&&openMaps.has(it.id)?`<iframe class="map" loading="lazy" title="${esc(it.title)}" src="${esc(embedUrl(it))}"></iframe>`:'')}
+function bindMapToggles(rerender){$$('[data-map]').forEach(b=>b.onclick=()=>{const id=b.dataset.map;openMaps.has(id)?openMaps.delete(id):openMaps.add(id);rerender()})}
+const I={up:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'};
+function timelineHTML(di,st,editing){const d=T().days[di];const t=now();
+  if(!d.items.length)return `<p class="muted small" style="margin:0">這天還沒有行程。${editing?'按下方「新增行程」加一筆。':''}</p>`;
+  return `<ul class="timeline${editing?' editing':''}">${d.items.map((it,ii)=>{const x=ITEMS.find(z=>z.it===it);
+   const isCur=!editing&&st&&st.phase==='trip'&&st.same.some(s=>s.it===it);const done=!editing&&!isCur&&x&&x.ts<=t&&st&&st.phase!=='pre';
+   return `<li class="${isCur?'current':done?'done':''}"><div class="time">${esc(it.t||'—')}</div><div style="min-width:0"><div class="it-title">${isCur?'<span class="dot" aria-hidden="true"></span>':''}${esc(it.title)}</div>
+    <div class="chips" style="margin-top:3px"><span class="chip ${it.mode==='event'?'wine':''}">${MODE[it.mode]||'景點'}</span></div>
+    ${it.note?`<div class="it-note">${esc(it.note)}</div>`:''}${itemLinks(it,!editing)}</div>
+    ${editing?`<div class="it-tools"><button class="iconbtn" aria-label="往上移" data-mv="${di}:${ii}:-1" ${ii===0?'disabled':''}>${I.up}</button><button class="iconbtn" aria-label="往下移" data-mv="${di}:${ii}:1" ${ii===d.items.length-1?'disabled':''}>${I.down}</button>
+      <button class="iconbtn" aria-label="修改" data-ed="${di}:${ii}">${I.edit}</button><button class="iconbtn danger" aria-label="刪除" data-rm="${di}:${ii}">${I.del}</button></div>`:''}</li>`}).join('')}</ul>`}
+
+/* ---------- 底部表單 ---------- */
+function sheetOpen(){return !!$('#sheet-root').firstChild}
+function openSheet(title,body,onMount){
+  $('#sheet-root').innerHTML=`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2>${body}</div></div>`;
+  $('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeSheet()});
+  document.body.style.overflow='hidden';onMount&&onMount();const f=$('.sheet input,.sheet select');if(f&&matchMedia('(pointer:fine)').matches)f.focus()}
+function closeSheet(){$('#sheet-root').innerHTML='';document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen())closeSheet()});
+function armDelete(btn,fn){if(btn.dataset.armed!=='1'){btn.dataset.armed='1';const old=btn.innerHTML;btn.innerHTML=btn.classList.contains('iconbtn')?'確定':'確定刪除？';btn.classList.add('danger');
+  if(btn.classList.contains('iconbtn')){btn.style.width='auto';btn.style.padding='0 8px';btn.style.fontSize='.75rem'}
+  setTimeout(()=>{if(btn.isConnected&&btn.dataset.armed==='1'){btn.dataset.armed='';btn.innerHTML=old;btn.style.width='';btn.style.padding='';btn.style.fontSize=''}},3000);return}fn()}
+
+function itemForm(di,ii){
+  const isNew=ii==null;const it=isNew?{id:uid(),t:'',title:'',mode:'see',place:'',url:'',lat:null,lng:null,note:''}:T().days[di].items[ii];
+  const dayOpts=T().days.map((d,k)=>`<option value="${k}" ${k===di?'selected':''}>${fmtDate(d.date)} ${esc(d.city)}</option>`).join('');
+  openSheet(isNew?'新增行程':'修改行程',`<form id="it-form" class="stack">
+   <div class="grid2"><label>日期<select id="it-day">${dayOpts}</select></label><label>時間（可留空）<input type="time" id="it-t" value="${esc(it.t)}"></label></div>
+   <label>行程名稱<input id="it-title" required maxlength="80" value="${esc(it.title)}" placeholder="例如 美泉宮"></label>
+   <label>類型<select id="it-mode">${Object.entries(MODE).map(([k,v])=>`<option value="${k}" ${k===it.mode?'selected':''}>${v}</option>`).join('')}</select></label>
+   <label>地點（Google 地圖會用這個名稱搜尋，英文或當地名稱最準）<input id="it-place" value="${esc(it.place)}" placeholder="例如 Schönbrunn Palace"></label>
+   <div class="it-links" style="margin-top:-6px"><a id="it-check" target="_blank" rel="noopener" href="#">在 Google 地圖確認這個地點</a></div>
+   <label>Google 地圖連結（選填：在 Google 地圖按「分享 → 複製連結」貼上，會開啟那個地點）<input id="it-url" inputmode="url" value="${esc(it.url)}" placeholder="https://maps.app.goo.gl/…"></label>
+   <label>備註<textarea id="it-note" maxlength="400">${esc(it.note)}</textarea></label>
+   <p class="small muted" style="margin:0" id="it-coord">${it.lat!=null?'已有座標，可用於「我在哪裡」':'儲存後會自動找座標，用於「我在哪裡」'}</p>
+   <div class="actions"><div class="btnrow">${isNew?'':'<button type="button" class="btn danger" id="it-del">刪除</button>'}</div>
+    <div class="btnrow"><button type="button" class="btn" id="it-cancel">取消</button><button class="btn primary" type="submit">儲存</button></div></div></form>`,()=>{
+    const upd=()=>{const q=$('#it-place').value.trim()||$('#it-title').value.trim();$('#it-check').href=$('#it-url').value.trim()||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q))};
+    upd();$('#it-place').oninput=upd;$('#it-title').oninput=upd;$('#it-url').oninput=upd;
+    $('#it-cancel').onclick=closeSheet;
+    const del=$('#it-del');if(del)del.onclick=()=>armDelete(del,()=>{T().days[di].items.splice(ii,1);closeSheet();changed('已刪除');render()});
+    $('#it-form').onsubmit=ev=>{ev.preventDefault();
+      const nd=+$('#it-day').value;const oldPlace=it.place,oldUrl=it.url;
+      Object.assign(it,{t:$('#it-t').value,title:$('#it-title').value.trim()||'未命名行程',mode:$('#it-mode').value,place:$('#it-place').value.trim(),url:$('#it-url').value.trim(),note:$('#it-note').value.trim()});
+      const fromUrl=coordsFromUrl(it.url);let needGeo=false;
+      if(fromUrl){it.lat=fromUrl.lat;it.lng=fromUrl.lng}
+      else if(it.place!==oldPlace||it.url!==oldUrl||(it.lat==null&&it.place)){it.lat=null;it.lng=null;needGeo=!!it.place}
+      const place=arr=>{let k=arr.length;if(it.t){const j=arr.findIndex(x=>x.t&&x.t>it.t);if(j>=0)k=j}arr.splice(k,0,it)};
+      if(!isNew&&nd!==di){T().days[di].items.splice(ii,1);place(T().days[nd].items)}
+      else if(isNew)place(T().days[nd].items);
+      closeSheet();changed(isNew?'已新增':'已儲存');render();
+      if(needGeo){const id=it.id,q=it.place;geocode(q).then(c=>{if(!c)return;for(const d of T().days)for(const x of d.items)if(x.id===id&&x.place===q){x.lat=c.lat;x.lng=c.lng;changed()}})}
+    }})}
+function dayForm(di){const d=T().days[di];
+  openSheet(fmtDate(d.date)+' 這一天',`<form id="day-form" class="stack">
+   <label>地點名稱（顯示在行程頁）<input id="day-city" maxlength="30" value="${esc(d.city)}"></label>
+   <label>所在國家（決定花費預設幣別）<select id="day-c">${Object.entries(COUNTRY).map(([k,v])=>`<option value="${k}" ${k===d.c?'selected':''}>${v.name}</option>`).join('')}</select></label>
+   <div class="actions"><span></span><div class="btnrow"><button type="button" class="btn" id="day-cancel">取消</button><button class="btn primary" type="submit">儲存</button></div></div></form>`,()=>{
+    $('#day-cancel').onclick=closeSheet;
+    $('#day-form').onsubmit=ev=>{ev.preventDefault();d.city=$('#day-city').value.trim()||d.city;d.c=$('#day-c').value;closeSheet();changed('已儲存');render()}})}
+
+/* =====================================================================
+   畫面：現在
+   ===================================================================== */
+function stayLine(date){const s=stayFor(date);if(!s)return '';
+  if(s.booked){const b=s.booked;const sx={place:b.address||b.name,url:b.map||''};return `<section><div class="card"><div class="row"><div style="min-width:0"><div class="eyebrow">今晚住 · ${esc(s.city)}</div><div style="font-weight:600">${esc(b.name)}</div>${b.address?`<div class="small muted">${esc(b.address)}</div>`:''}</div><span class="chip good">已訂</span></div>
+    <div class="it-links"><a target="_blank" rel="noopener" href="${esc(mapsUrl(sx))}">Google 地圖</a><a target="_blank" rel="noopener" href="${esc(navUrl(sx))}">導航回飯店</a>${b.conf?`<span class="muted">訂房代號 ${esc(b.conf)}</span>`:''}</div></div></section>`}
+  return `<section><div class="card"><div class="row"><div><div class="eyebrow">今晚住 · ${esc(s.city)}</div><div style="font-weight:600">${esc(s.area)}</div></div><span class="chip warn">待訂</span></div></div></section>`}
 function renderNow(){const st=status();let h='';
-  if(st.phase==='pre'){const first=ITEMS[0];const days=Math.ceil((first.ts-now())/864e5);
+  if(st.phase==='pre'){const days=Math.ceil((st.first.ts-now())/864e5);
     h+=`<section><div class="card"><div class="eyebrow">出發倒數</div><div class="big-num" style="margin-top:4px">${days} <span style="font-size:1rem">天</span></div>
-     <p style="margin:6px 0 0">${fmtDate(TRIP_START)} 晚上搭 BR61 商務艙出發，${fmtDate('2027-09-17')} 清晨抵達維也納。</p>
+     <p style="margin:6px 0 0">${fmtDate(T().days[0].date)} 晚上搭 BR61 商務艙出發，${fmtDate(T().days[1].date)} 清晨抵達維也納。</p>
      <p class="small muted" style="margin:6px 0 0">出發後，這一頁會依照當地時間自動顯示「現在這個行程」和「下一站」。想先看看旅途中的樣子，可以用最下面的預覽。</p></div></section>`;
-    h+=`<section><h2>出發日</h2><div class="card">${timelineHTML(0,st)}</div></section>`}
+    h+=`<section><h2>出發日</h2><div class="card">${timelineHTML(0,st,false)}</div></section>`}
   else if(st.phase==='post'){h+=`<section><div class="card"><div class="eyebrow">旅程結束</div><div class="now-title">歡迎回家</div><p class="muted" style="margin:0">花費紀錄還在「花費」頁，可以整理一下這趟的總帳。</p></div></section>`}
-  else{const d=DAYS[st.day];const c=COUNTRY[d.c];const nth=st.day; const stay=d.stay&&stayById(d.stay);
-    h+=`<section><div class="card"><div class="eyebrow">${nth===0?'出發日':'第 '+nth+' 天'} · ${fmtDate(d.date)} · ${esc(d.city)} · ${c.name}</div>
+  else{const d=T().days[st.day];const c=COUNTRY[d.c]||COUNTRY.FR;
+    const mapItem=st.same.map(x=>x.it).find(it=>embedUrl(it))||(st.next&&embedUrl(st.next.it)?st.next.it:null);
+    h+=`<section><div class="card"><div class="eyebrow">${st.day===0?'出發日':'第 '+st.day+' 天'} · ${fmtDate(d.date)} · ${esc(d.city)} · ${c.name}</div>
      <div class="eyebrow" style="margin-top:10px;color:var(--wine)"><span class="dot" aria-hidden="true"></span>現在</div>
-     ${st.same.map(x=>`<div class="now-title">${esc(x.title)}</div>${x.note?`<p class="muted small" style="margin:0 0 4px">${esc(x.note)}</p>`:''}${itemLinks(x)}`).join('')}
-     ${st.next?`<div class="next"><div class="eyebrow">下一站 · ${DAYS[st.next.di].date!==d.date?fmtDate(DAYS[st.next.di].date)+' ':''}${st.next.t} · 還有 ${dur(st.next.ts-now())}</div>
-       <div style="font-weight:600;margin-top:2px">${esc(st.next.title)}</div>${st.next.note?`<div class="it-note">${esc(st.next.note)}</div>`:''}${itemLinks(st.next)}</div>`:''}
+     ${st.same.map(x=>`<div class="now-title">${esc(x.it.title)}</div>${x.it.note?`<p class="muted small" style="margin:0 0 4px;white-space:pre-line">${esc(x.it.note)}</p>`:''}${itemLinks(x.it,false)}`).join('')}
+     ${mapItem?`<iframe class="map" loading="lazy" title="${esc(mapItem.title)}" src="${esc(embedUrl(mapItem))}"></iframe>${mapItem!==st.same[0].it?`<p class="small muted" style="margin:4px 0 0">地圖顯示下一站：${esc(mapItem.title)}</p>`:''}`:''}
+     ${st.next?`<div class="next"><div class="eyebrow">下一站 · ${T().days[st.next.di].date!==d.date?fmtDate(T().days[st.next.di].date)+' ':''}${esc(st.next.it.t||'')} · 還有 ${dur(st.next.ts-now())}</div>
+       <div style="font-weight:600;margin-top:2px">${esc(st.next.it.title)}</div>${st.next.it.note?`<div class="it-note">${esc(st.next.it.note)}</div>`:''}${itemLinks(st.next.it,false)}</div>`:''}
      </div></section>`;
-    if(stay)h+=`<section><div class="card"><div class="row"><div><div class="eyebrow">今晚住</div><div style="font-weight:600">${esc(stay.city)} · ${esc(stay.area)}</div></div><span class="chip warn">待訂</span></div></div></section>`;
-    h+=`<section><h2>今天的行程</h2><div class="card">${timelineHTML(st.day,st)}</div></section>`}
+    h+=stayLine(d.date);
+    const route=dayRouteUrl(d);
+    h+=`<section><div class="row" style="margin-bottom:10px"><h2 style="margin:0">今天的行程</h2>${route?`<a class="btn small" target="_blank" rel="noopener" href="${esc(route)}">今天路線</a>`:''}</div><div class="card">${timelineHTML(st.day,st,false)}</div></section>`}
   h+=gpsCard(st.phase==='trip'?st:null);
   const p=partsIn(EU,new Date(now()));
   h+=`<section><details class="card"><summary>預覽某個時間點</summary><p class="small muted">選一個歐洲時間，看看那個時候這一頁會顯示什麼。只影響你自己的畫面。</p>
@@ -386,85 +601,128 @@ function renderNow(){const st=status();let h='';
   $('#btn-gps').onclick=locate;
   $('#sim-go').onclick=()=>{const v=$('#sim-input').value;if(v)setSim(v)};
   const sc=$('#sim-clear');if(sc)sc.onclick=()=>setSim(null);
-  document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>setSim(b.dataset.sim));
+  $$('[data-sim]').forEach(b=>b.onclick=()=>setSim(b.dataset.sim));
 }
 
-/* ============ 畫面：行程 ============ */
-function renderPlan(){const st=status();const today=st.phase==='trip'?st.day:-1;
-  let h=`<section><h2>行程中的節慶</h2><div class="card"><div class="list">${EVENTS.map(e=>`<div class="row"><div><div style="font-weight:600">${esc(e.name)}</div><div class="small muted">${esc(e.where)}</div></div><div class="small num" style="text-align:right;white-space:nowrap">${esc(e.when)}</div></div>`).join('')}</div>
-   <p class="small muted" style="margin:10px 0 0">日期依2026年推估，出發前一個月再確認。</p></div></section>`;
-  if(today>=0)h+=`<div class="btnrow"><a class="btn small" href="#plan" id="go-today">跳到今天</a></div>`;
-  h+=DAYS.map((d,di)=>{const s=d.stay&&stayById(d.stay);return `<div class="day ${di===today?'today':''}" id="d-${d.date}">
-   <div class="day-head"><span class="d">${fmtDate(d.date)}</span><span class="c">${esc(d.city)}</span><span class="chip plain">${COUNTRY[d.c].name}</span>${di===today?'<span class="chip wine">今天</span>':''}</div>
-   <div class="card">${timelineHTML(di,st)}${s?`<div class="small muted" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px">住宿：${esc(s.city)} · ${esc(s.area)}</div>`:''}</div></div>`}).join('');
-  $('#view').innerHTML=h;
-  const g=$('#go-today');if(g)g.onclick=e=>{e.preventDefault();document.getElementById('d-'+DAYS[today].date).scrollIntoView({behavior:'smooth'})};
+/* =====================================================================
+   畫面：行程（可編輯）
+   ===================================================================== */
+let editMode=false;
+function renderPlan(){const st=status();const today=st.phase==='trip'?st.day:-1;const y=window.scrollY;
+  let h=`<section><div class="card"><div class="row"><div><h2 style="margin:0">每日行程</h2><p class="small muted" style="margin:2px 0 0" id="trip-sync">${tripSyncText()}</p></div>
+    <button class="btn ${editMode?'primary':''}" id="btn-edit">${editMode?'完成編輯':'編輯行程'}</button></div>
+    ${editMode?'<p class="small muted" style="margin:10px 0 0">用箭頭調整順序；改日期可以把行程移到另一天。</p>':''}</div></section>`;
+  if(today>=0&&!editMode)h+=`<div class="btnrow"><a class="btn small" href="#plan" id="go-today">跳到今天</a></div>`;
+  h+=T().days.map((d,di)=>{const s=stayFor(d.date);const route=!editMode&&dayRouteUrl(d);
+   return `<div class="day ${di===today?'today':''}" id="d-${d.date}">
+   <div class="day-head"><span class="d">${fmtDate(d.date)}</span><span class="c">${esc(d.city)}</span><span class="chip plain">${(COUNTRY[d.c]||{}).name||''}</span>${di===today?'<span class="chip wine">今天</span>':''}
+    ${editMode?`<button class="btn small ghost" data-day="${di}">改地名</button>`:''}</div>
+   <div class="card">${timelineHTML(di,st,editMode)}
+    <div class="day-foot"><span class="small muted">${s?`住宿：${esc(s.booked?s.booked.name:s.city+' · '+s.area)}`:''}</span>
+     <span class="btnrow">${route?`<a class="btn small" target="_blank" rel="noopener" href="${esc(route)}">當天路線</a>`:''}${editMode?`<button class="btn small primary" data-add="${di}">＋ 新增行程</button>`:''}</span></div></div></div>`}).join('');
+  h+=`<section><div class="card"><h2>行程中的節慶</h2><p class="small muted" style="margin:0">節慶、交通票券和優惠，都整理在「其他」頁。</p><div class="btnrow" style="margin-top:10px"><a class="btn small" href="#more">前往其他頁</a></div></div></section>`;
+  $('#view').innerHTML=h;window.scrollTo(0,y);
+  $('#btn-edit').onclick=()=>{editMode=!editMode;render()};
+  const g=$('#go-today');if(g)g.onclick=e=>{e.preventDefault();document.getElementById('d-'+T().days[today].date).scrollIntoView({behavior:'smooth'})};
+  $$('[data-add]').forEach(b=>b.onclick=()=>itemForm(+b.dataset.add,null));
+  $$('[data-day]').forEach(b=>b.onclick=()=>dayForm(+b.dataset.day));
+  $$('[data-ed]').forEach(b=>b.onclick=()=>{const [di,ii]=b.dataset.ed.split(':').map(Number);itemForm(di,ii)});
+  $$('[data-mv]').forEach(b=>b.onclick=()=>{const [di,ii,dir]=b.dataset.mv.split(':').map(Number);const a=T().days[di].items;const j=ii+dir;if(j<0||j>=a.length)return;[a[ii],a[j]]=[a[j],a[ii]];changed();render()});
+  $$('[data-rm]').forEach(b=>b.onclick=()=>armDelete(b,()=>{const [di,ii]=b.dataset.rm.split(':').map(Number);T().days[di].items.splice(ii,1);changed('已刪除');render()}));
+  bindMapToggles(render);
 }
 
-/* ============ 畫面：住宿 ============ */
-function nights(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
-function renderStay(){const total=STAYS.reduce((n,s)=>n+nights(s.in,s.out),0);
-  let h=`<section><h2>住宿（共 ${total} 晚）</h2><p class="small muted" style="margin:-4px 0 10px">都還沒訂。訂好之後把飯店名稱和地址告訴 Claude，就會更新到這裡。</p><div class="list">`;
-  h+=STAYS.map(s=>{const bk=`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(s.q)}&checkin=${s.in}&checkout=${s.out}&group_adults=2&no_rooms=1`;
-   return `<div class="card"><div class="row"><div><div class="eyebrow">${fmtDate(s.in)} → ${fmtDate(s.out)} · ${nights(s.in,s.out)} 晚</div><h3 style="margin-top:2px">${esc(s.city)}</h3></div><span class="chip warn">待訂</span></div>
-    <p style="margin:6px 0 0">建議區域：${esc(s.area)}</p>${s.tip?`<p class="small muted" style="margin:2px 0 0">${esc(s.tip)}</p>`:''}
-    <div class="btnrow" style="margin-top:10px"><a class="btn small" target="_blank" rel="noopener" href="${bk}">在 Booking.com 查這幾晚</a></div></div>`}).join('');
-  $('#view').innerHTML=h+'</div></section>'}
+/* =====================================================================
+   畫面：住宿
+   ===================================================================== */
+function nights(a,b){return Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/864e5))}
+function stayForm(id){
+  const s=id?T().stays.find(x=>x.id===id):null;const b=(s&&s.booked)||{};
+  const city=s?s.city:'',inD=s?s.in:T().days[1].date,outD=s?s.out:T().days[2].date;
+  openSheet(s&&s.booked?'修改住宿':'填入訂好的住宿',`<form id="st-form" class="stack">
+   <div class="grid3"><label class="span2" style="grid-column:span 1">城市<input id="st-city" required maxlength="20" value="${esc(city)}"></label>
+    <label>入住<input type="date" id="st-in" required value="${inD}"></label><label>退房<input type="date" id="st-out" required value="${outD}"></label></div>
+   <label>飯店名稱<input id="st-name" required maxlength="80" value="${esc(b.name||'')}" placeholder="例如 Hotel Sacher Wien"></label>
+   <label>地址（導航會用這個）<input id="st-addr" maxlength="160" value="${esc(b.address||'')}"></label>
+   <label>Google 地圖連結（選填）<input id="st-map" inputmode="url" value="${esc(b.map||'')}" placeholder="https://maps.app.goo.gl/…"></label>
+   <div class="grid3"><label>訂房代號<input id="st-conf" maxlength="40" value="${esc(b.conf||'')}"></label>
+    <label>總金額<input id="st-price" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(b.price||'')}"></label>
+    <label>幣別<select id="st-cur">${CURS.map(c=>`<option ${c===(b.cur||'EUR')?'selected':''}>${c}</option>`).join('')}</select></label></div>
+   <div class="grid2"><label>入住時間<input id="st-ci" maxlength="20" value="${esc(b.checkin||'')}" placeholder="15:00 後"></label><label>電話<input id="st-tel" inputmode="tel" maxlength="30" value="${esc(b.tel||'')}"></label></div>
+   <label>訂房網址（選填）<input id="st-link" inputmode="url" value="${esc(b.link||'')}" placeholder="Booking.com 訂單頁"></label>
+   <label>備註<textarea id="st-note" maxlength="300" placeholder="例如 含早餐、可免費取消到 9/1">${esc(b.note||'')}</textarea></label>
+   ${!(s&&s.booked&&s.booked.expId)?'<label class="check"><input type="checkbox" id="st-exp"> 同時把金額記入花費（住宿）</label>':''}
+   <div class="actions"><div class="btnrow">${s&&s.booked?'<button type="button" class="btn danger" id="st-clear">取消訂房紀錄</button>':''}${s&&!RAW_STAYS.some(r=>r[0]===s.id)?'<button type="button" class="btn danger" id="st-del">刪除這筆</button>':''}</div>
+    <div class="btnrow"><button type="button" class="btn" id="st-cancel">取消</button><button class="btn primary" type="submit">儲存</button></div></div></form>`,()=>{
+    $('#st-cancel').onclick=closeSheet;
+    const cl=$('#st-clear');if(cl)cl.onclick=()=>armDelete(cl,()=>{s.booked=null;closeSheet();changed('已清除訂房紀錄，改回建議區域');render()});
+    const dl=$('#st-del');if(dl)dl.onclick=()=>armDelete(dl,()=>{T().stays=T().stays.filter(x=>x!==s);closeSheet();changed('已刪除');render()});
+    $('#st-form').onsubmit=ev=>{ev.preventDefault();
+      const inV=$('#st-in').value,outV=$('#st-out').value;if(outV<=inV){toast('退房日要晚於入住日');return}
+      const nb={name:$('#st-name').value.trim(),address:$('#st-addr').value.trim(),map:$('#st-map').value.trim(),conf:$('#st-conf').value.trim(),price:$('#st-price').value,cur:$('#st-cur').value,
+        checkin:$('#st-ci').value.trim(),tel:$('#st-tel').value.trim(),link:$('#st-link').value.trim(),note:$('#st-note').value.trim(),expId:(b&&b.expId)||null};
+      let target=s;if(!target){target={id:uid(),city:'',in:'',out:'',area:'',tip:'',booked:null};T().stays.push(target)}
+      Object.assign(target,{city:$('#st-city').value.trim()||target.city,in:inV,out:outV,booked:nb});
+      T().stays.sort((a,c)=>a.in.localeCompare(c.in));
+      const ex=$('#st-exp');if(ex&&ex.checked&&+nb.price>0){const e={id:uid(),date:inV,amount:+nb.price,currency:nb.cur,category:'住宿',payer:'一起',note:nb.name,created:Date.now(),pending:'add'};exps.push(e);saveExps();nb.expId=e.id;sync(true)}
+      closeSheet();changed('已儲存住宿');render()}})}
+function renderStay(){const S=T().stays;const total=S.reduce((n,s)=>n+nights(s.in,s.out),0);const booked=S.filter(s=>s.booked).length;
+  let h=`<section><div class="card"><div class="row"><div><h2 style="margin:0">住宿</h2><p class="small muted" style="margin:2px 0 0">共 ${total} 晚 · 已訂 ${booked}／${S.length} 間</p></div><button class="btn primary" id="st-new">＋ 新增住宿</button></div>
+    <p class="small muted" style="margin:10px 0 0">訂好後，在對應城市按「填入訂好的住宿」，「現在」頁就會顯示今晚住哪、一鍵導航回飯店。</p></div></section><div class="list">`;
+  h+=S.map(s=>{const bk=`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(s.city)}&checkin=${s.in}&checkout=${s.out}&group_adults=2&no_rooms=1`;
+   const head=`<div class="row"><div style="min-width:0"><div class="eyebrow">${fmtDate(s.in)} → ${fmtDate(s.out)} · ${nights(s.in,s.out)} 晚</div><h3 style="margin-top:2px">${esc(s.city)}</h3></div>${s.booked?'<span class="chip good">已訂</span>':'<span class="chip warn">待訂</span>'}</div>`;
+   if(s.booked){const b=s.booked;const sx={place:b.address||b.name,url:b.map||''};
+     return `<div class="card">${head}<div style="font-weight:600;margin-top:6px">${esc(b.name)}</div>
+      <dl class="stay-detail">${b.address?`<dt>地址</dt><dd>${esc(b.address)}</dd>`:''}${b.conf?`<dt>訂房代號</dt><dd class="num">${esc(b.conf)}</dd>`:''}${+b.price?`<dt>金額</dt><dd class="num">${(+b.price).toLocaleString('en-US')} ${esc(b.cur)}${b.expId?' · 已記入花費':''}</dd>`:''}
+       ${b.checkin?`<dt>入住時間</dt><dd>${esc(b.checkin)}</dd>`:''}${b.tel?`<dt>電話</dt><dd class="num">${esc(b.tel)}</dd>`:''}${b.note?`<dt>備註</dt><dd>${esc(b.note)}</dd>`:''}</dl>
+      <div class="it-links" style="margin-top:8px"><a target="_blank" rel="noopener" href="${esc(mapsUrl(sx))}">Google 地圖</a><a target="_blank" rel="noopener" href="${esc(navUrl(sx))}">導航</a>${b.link?`<a target="_blank" rel="noopener" href="${esc(b.link)}">訂房頁面</a>`:''}<button type="button" data-map="stay-${esc(s.id)}">${openMaps.has('stay-'+s.id)?'收起地圖':'看地圖'}</button></div>
+      ${openMaps.has('stay-'+s.id)?`<iframe class="map" loading="lazy" title="${esc(b.name)}" src="${esc(embedUrl(sx))}"></iframe>`:''}
+      <div class="btnrow" style="margin-top:10px"><button class="btn small" data-st="${esc(s.id)}">修改</button></div></div>`}
+   return `<div class="card">${head}<p style="margin:6px 0 0">建議區域：${esc(s.area)}</p>${s.tip?`<p class="small muted" style="margin:2px 0 0">${esc(s.tip)}</p>`:''}
+    <div class="btnrow" style="margin-top:10px"><button class="btn small primary" data-st="${esc(s.id)}">填入訂好的住宿</button><a class="btn small" target="_blank" rel="noopener" href="${bk}">在 Booking.com 查</a></div></div>`}).join('');
+  $('#view').innerHTML=h+'</div>';
+  $('#st-new').onclick=()=>stayForm(null);
+  $$('[data-st]').forEach(b=>b.onclick=()=>stayForm(b.dataset.st));
+  bindMapToggles(render);
+}
 
-/* ============ 畫面：交通 ============ */
-function renderMove(){
-  let h=`<section><h2>主要移動</h2><div class="card">${LEGS.map(l=>`<div class="leg"><div><div class="num" style="font-weight:600">${fmtDate(l.date).replace(/（.）/,'')}</div><span class="chip ${l.mode==='flight'?'wine':''}">${MODE[l.mode]}</span></div>
-   <div><div style="font-weight:600">${esc(l.from)} → ${esc(l.to)}</div><div class="small">${esc(l.dur)} · ${esc(l.info)}</div>
-   ${l.book?`<div class="small muted">預訂：${esc(l.book)}</div>`:''}${l.status==='done'?'<div class="chips" style="margin-top:4px"><span class="chip">已訂</span></div>':''}
-   ${l.url?`<div class="it-links"><a target="_blank" rel="noopener" href="${l.url}">${esc(new URL(l.url).hostname.replace('www.',''))}</a></div>`:''}</div></div>`).join('')}</div></section>
-   <section><h2>瑞士旅行通行證</h2><div class="card"><p style="margin:0">9/30～10/5 剛好6天，買6日通行證。瑞士境內火車、遊船和大部分登山交通可搭或打折；薩爾斯堡到瑞士邊境、TGV 往巴黎不含在內。</p>
-   <div class="it-links" style="margin-top:8px"><a target="_blank" rel="noopener" href="https://www.sbb.ch">sbb.ch</a><a target="_blank" rel="noopener" href="https://www.jungfrau.ch">jungfrau.ch</a></div></div></section>
-   <section><h2>自駕提醒</h2><div class="card"><ul style="margin:0;padding-left:1.2em">
-   <li>台灣駕照正本＋國際駕照</li><li>租車指定自排，告知要開進捷克</li><li>捷克走高速公路要先上網買電子通行證</li>
-   <li>捷克酒駕零容忍，一滴都不能喝；全天要開大燈</li><li>布拉格市區不要開車，直接在機場還車</li></ul></div></section>`;
-  $('#view').innerHTML=h}
-
-/* ============ 花費 ============ */
+/* =====================================================================
+   花費
+   ===================================================================== */
 const CATS=['交通','住宿','餐飲','門票','購物','其他'];
 const CURS=['EUR','CZK','CHF','TWD'];
-let settings=Object.assign({url:'',key:'',names:['先生','太太'],rates:{EUR:37,CZK:1.5,CHF:40,TWD:1}},store.get('settings',{}));
 let exps=store.get('exps',[]);let syncState={busy:false,last:null,err:''};
 const saveExps=()=>store.set('exps',exps);
 const twd=e=>(+e.amount||0)*(+settings.rates[e.currency]||0);
 const money=n=>'NT$ '+Math.round(n).toLocaleString('en-US');
-async function api(payload){
-  if(!settings.url)throw new Error('尚未設定同步網址');
-  if(!payload){const r=await fetch(settings.url+(settings.url.includes('?')?'&':'?')+'action=list&key='+encodeURIComponent(settings.key));return r.json()}
-  const r=await fetch(settings.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:settings.key},payload))});return r.json()}
 async function sync(quiet){
   if(!settings.url||syncState.busy)return;syncState.busy=true;syncState.err='';if(!quiet&&location.hash==='#money')renderMoney();
   try{
-    for(const e of exps.filter(x=>x.pending==='add')){const r=await api({action:'add',item:strip(e)});if(r.error)throw new Error(r.error);e.pending=null}
-    for(const e of exps.filter(x=>x.pending==='del')){const r=await api({action:'delete',id:e.id});if(r.error)throw new Error(r.error);e.gone=true}
-    const r=await api();if(r.error)throw new Error(r.error);
+    for(const e of exps.filter(x=>x.pending==='add')){const r=await api(null,{action:'add',item:strip(e)});if(r.error)throw new Error(r.error);e.pending=null}
+    for(const e of exps.filter(x=>x.pending==='del')){const r=await api(null,{action:'delete',id:e.id});if(r.error)throw new Error(r.error);e.gone=true}
+    const r=await api({action:'list'});if(r.error)throw new Error(r.error);
     const local=exps.filter(x=>x.pending);exps=(r.items||[]).filter(x=>!local.some(l=>l.id===x.id)).concat(local.filter(x=>!x.gone));
     saveExps();syncState.last=Date.now();
   }catch(err){syncState.err=String(err.message||err)}
-  syncState.busy=false;if(location.hash==='#money')renderMoney()}
+  syncState.busy=false;if(location.hash==='#money'&&!sheetOpen())renderMoney()}
 const strip=e=>({id:e.id,date:e.date,amount:e.amount,currency:e.currency,category:e.category,payer:e.payer,note:e.note,created:e.created});
-function todayTrip(){const st=status();const d=st.phase==='trip'?DAYS[st.day]:null;return d}
 function renderMoney(){
   const active=exps.filter(e=>e.pending!=='del');const total=active.reduce((n,e)=>n+twd(e),0);
   const by=(k)=>{const m={};active.forEach(e=>{const key=k(e);m[key]=(m[key]||0)+twd(e)});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
-  const d=todayTrip();const pTime=partsIn(d?d.tz:TW,new Date(now()));
-  const defDate=d?d.date:pTime.date;const defCur=d?COUNTRY[d.c].cur:'TWD';
+  const st=status();const d=st.phase==='trip'?T().days[st.day]:null;const pTime=partsIn(d?tzOf(d.c):TW,new Date(now()));
+  const defDate=d?d.date:pTime.date;const defCur=d?(COUNTRY[d.c]||{}).cur||'EUR':'TWD';
   const groups={};active.forEach(e=>(groups[e.date]=groups[e.date]||[]).push(e));
   const dates=Object.keys(groups).sort().reverse();
   const bars=(rows)=>rows.length?rows.map(([k,v])=>`<div><div class="row small"><span>${esc(k)}</span><span class="num">${money(v)}</span></div><div class="bar"><i style="width:${total?Math.max(2,v/total*100):0}%"></i></div></div>`).join(''):'<p class="small muted" style="margin:0">還沒有紀錄</p>';
-  const countryOf=e=>{const day=DAYS.find(x=>x.date===e.date);return day?COUNTRY[day.c].name:'出發前／其他'};
+  const countryOf=e=>{const day=T().days.find(x=>x.date===e.date);return day?(COUNTRY[day.c]||{}).name:'出發前／其他'};
   let syncLine;
-  if(!settings.url)syncLine=`<div class="notice warn">還沒連上 Google 試算表：花費目前只存在這支手機。設定好同步後，你和太太的紀錄會合在一起。</div>`;
-  else syncLine=`<div class="row small"><span class="muted">${syncState.busy?'同步中…':syncState.err?'同步失敗：'+esc(syncState.err):syncState.last?'已同步 '+new Date(syncState.last).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'已設定同步'}${exps.some(x=>x.pending)?' · 有 '+exps.filter(x=>x.pending).length+' 筆等待上傳':''}</span><button class="btn small" id="btn-sync" ${syncState.busy?'disabled':''}>立即同步</button></div>`;
+  if(!settings.url)syncLine=`<div class="notice warn">還沒連上 Google 試算表：花費目前只存在這支手機。到「其他 → 同步設定」設定後，你和太太的紀錄會合在一起。</div>`;
+  else syncLine=`<div class="row small"><span class="muted">${syncState.busy?'同步中…':syncState.err?'同步失敗：'+esc(syncState.err):syncState.last?'已同步 '+timeHM(syncState.last):'已設定同步'}${exps.some(x=>x.pending)?' · 有 '+exps.filter(x=>x.pending).length+' 筆等待上傳':''}</span><button class="btn small" id="btn-sync" ${syncState.busy?'disabled':''}>立即同步</button></div>`;
   let h=`<section><div class="card"><div class="eyebrow">總花費（換算台幣）</div><div class="big-num" style="margin-top:2px">${money(total)}</div>
    <div class="small muted">${active.length} 筆 · 匯率 EUR ${settings.rates.EUR} · CZK ${settings.rates.CZK} · CHF ${settings.rates.CHF}</div>
    <div style="margin-top:12px">${syncLine}</div></div></section>
   <section><h2>新增一筆</h2><form class="card" id="exp-form"><div class="grid3">
-   <label class="span2" style="grid-column:span 2">金額<input id="f-amount" inputmode="decimal" type="number" step="0.01" min="0" required placeholder="例如 24.5"></label>
+   <label style="grid-column:span 2">金額<input id="f-amount" inputmode="decimal" type="number" step="0.01" min="0" required placeholder="例如 24.5"></label>
    <label>幣別<select id="f-cur">${CURS.map(c=>`<option ${c===defCur?'selected':''}>${c}</option>`).join('')}</select></label>
    <label>類別<select id="f-cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
    <label>誰付的<select id="f-payer">${settings.names.map(n=>`<option>${esc(n)}</option>`).join('')}<option>一起</option></select></label>
@@ -472,48 +730,100 @@ function renderMoney(){
    <label class="span2">備註<input id="f-note" placeholder="例如 布拉格城堡門票" maxlength="80"></label></div>
    <div class="btnrow" style="margin-top:12px"><button class="btn primary" type="submit">記一筆</button><span class="small muted" id="f-preview" style="align-self:center"></span></div></form></section>
   <section><h2>分類</h2><div class="card stack">${bars(by(e=>e.category))}</div></section>
-  <section><div class="grid2"><div class="card stack"><h3>誰付的</h3>${bars(by(e=>e.payer))}</div><div class="card stack"><h3>各國</h3>${bars(by(countryOf))}</div></div></section>
+  <section><div class="grid2 stack-sm"><div class="card stack"><h3>誰付的</h3>${bars(by(e=>e.payer))}</div><div class="card stack"><h3>各國</h3>${bars(by(countryOf))}</div></div></section>
   <section><h2>明細</h2>${dates.length?dates.map(dt=>{const sum=groups[dt].reduce((n,e)=>n+twd(e),0);return `<div class="card" style="margin-bottom:10px"><div class="row"><b>${fmtDate(dt)}</b><span class="num small">${money(sum)}</span></div>
-    ${groups[dt].sort((a,b)=>b.created-a.created).map(e=>`<div class="exp"><div><div style="font-weight:600">${esc(e.note||e.category)}</div><div class="small muted">${esc(e.category)} · ${esc(e.payer)}${e.pending==='add'?' · 待上傳':''}</div></div>
+    ${groups[dt].sort((a,b)=>b.created-a.created).map(e=>`<div class="exp"><div style="min-width:0"><div style="font-weight:600">${esc(e.note||e.category)}</div><div class="small muted">${esc(e.category)} · ${esc(e.payer)}${e.pending==='add'?' · 待上傳':''}</div></div>
      <div class="amt"><div class="num">${(+e.amount).toLocaleString('en-US',{maximumFractionDigits:2})} ${esc(e.currency)}</div><div class="small muted num">${money(twd(e))}</div>
-     <button class="btn small" style="margin-top:4px" data-del="${esc(e.id)}">刪除</button></div></div>`).join('')}</div>`}).join(''):'<div class="card"><p class="muted" style="margin:0">還沒有花費紀錄。用上面的表單記第一筆，例如機場快線車票。</p></div>'}</section>
-  <section><details class="card" id="settings"><summary>設定：同步、名字、匯率</summary><div class="stack" style="margin-top:12px">
-   <label>Google 試算表同步網址（Apps Script 網址）<input id="s-url" value="${esc(settings.url)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
-   <label>通關密語（和 Apps Script 裡設定的一樣）<input id="s-key" value="${esc(settings.key)}"></label>
-   <div class="grid2"><label>付款人 1<input id="s-n0" value="${esc(settings.names[0])}"></label><label>付款人 2<input id="s-n1" value="${esc(settings.names[1])}"></label></div>
-   <div class="grid3">${['EUR','CZK','CHF'].map(c=>`<label>1 ${c} = 台幣<input id="s-r-${c}" type="number" step="0.01" value="${settings.rates[c]}"></label>`).join('')}</div>
-   <div class="btnrow"><button class="btn primary" id="s-save">儲存設定</button><button class="btn" id="s-csv">複製全部明細（CSV）</button></div>
-   <p class="small muted" style="margin:0">匯率是換算用的參考值，改了會重新計算所有台幣金額。</p></div></details></section>`;
-  const open=$('#settings')&&$('#settings').open;
-  $('#view').innerHTML=h;if(open)$('#settings').open=true;
+     <button class="btn small" style="margin-top:4px" data-del="${esc(e.id)}">刪除</button></div></div>`).join('')}</div>`}).join(''):'<div class="card"><p class="muted" style="margin:0">還沒有花費紀錄。用上面的表單記第一筆，例如機場的車票。</p></div>'}</section>`;
+  $('#view').innerHTML=h;
   const prev=()=>{const a=+$('#f-amount').value,c=$('#f-cur').value;$('#f-preview').textContent=a?'約 '+money(a*(settings.rates[c]||0)):''};
   $('#f-amount').oninput=prev;$('#f-cur').onchange=prev;
   $('#exp-form').onsubmit=ev=>{ev.preventDefault();const a=+$('#f-amount').value;if(!a){toast('請輸入金額');return}
-    const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('#f-date').value||defDate,amount:a,currency:$('#f-cur').value,category:$('#f-cat').value,payer:$('#f-payer').value,note:$('#f-note').value.trim(),created:Date.now(),pending:'add'};
+    const e={id:uid(),date:$('#f-date').value||defDate,amount:a,currency:$('#f-cur').value,category:$('#f-cat').value,payer:$('#f-payer').value,note:$('#f-note').value.trim(),created:Date.now(),pending:'add'};
     exps.push(e);saveExps();toast('已記下 '+money(twd(e)));renderMoney();sync(true)};
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
-    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='確定刪除？';b.classList.add('danger');setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent='刪除';b.classList.remove('danger')}},3000);return}
-    const e=exps.find(x=>x.id===b.dataset.del);if(!e)return;
+  $$('[data-del]').forEach(b=>b.onclick=()=>armDelete(b,()=>{const e=exps.find(x=>x.id===b.dataset.del);if(!e)return;
     if(e.pending==='add')exps=exps.filter(x=>x!==e);else e.pending='del';
-    saveExps();renderMoney();sync(true)});
+    T().stays.forEach(s=>{if(s.booked&&s.booked.expId===e.id){s.booked.expId=null;changed()}});
+    saveExps();renderMoney();sync(true)}));
   const bs=$('#btn-sync');if(bs)bs.onclick=()=>sync();
-  $('#s-save').onclick=()=>{settings.url=$('#s-url').value.trim();settings.key=$('#s-key').value.trim();settings.names=[$('#s-n0').value.trim()||'先生',$('#s-n1').value.trim()||'太太'];
-    ['EUR','CZK','CHF'].forEach(c=>{const v=+$('#s-r-'+c).value;if(v>0)settings.rates[c]=v});store.set('settings',settings);toast('設定已儲存');renderMoney();sync()};
-  $('#s-csv').onclick=()=>{const rows=[['日期','金額','幣別','台幣','類別','付款人','備註']].concat(active.map(e=>[e.date,e.amount,e.currency,Math.round(twd(e)),e.category,e.payer,e.note]));
-    const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
-    navigator.clipboard.writeText(csv).then(()=>toast('已複製，可貼到試算表'),()=>toast('無法複製，請改用 Google 試算表查看'))};
 }
 
-/* ============ 路由 ============ */
-const VIEWS={now:renderNow,plan:renderPlan,stay:renderStay,move:renderMove,money:renderMoney};
-function render(){const k=(location.hash||'#now').slice(1);const v=VIEWS[k]?k:'now';
-  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===v?'page':'false'));VIEWS[v]()}
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
-renderSimbar();tick();render();sync(true);
-setInterval(tick,1000);
-setInterval(()=>{const k=(location.hash||'#now').slice(1);if(k==='now'||k===''){if(!document.activeElement||document.activeElement===document.body)renderNow()}},30000);
-setInterval(()=>{if(location.hash==='#money'&&document.visibilityState==='visible')sync(true)},60000);
-</script>
+/* =====================================================================
+   畫面：其他（票券、節慶、優惠、移動、設定）
+   ===================================================================== */
+const LEGS=[
+ ['2027-09-16','flight','台北 → 維也納','約13小時','BR61 商務艙','已訂'],
+ ['2027-09-20','car','維也納 → 萊德尼采 → 米庫洛夫 → 泰爾奇','共約3小時15分','自排車、跨境許可、捷克電子通行證','出發前2～3個月比價訂車'],
+ ['2027-09-21','car','泰爾奇 → 庫特納霍拉 → 布拉格機場還車','共約3小時','跨國還車費依租車公司而定',''],
+ ['2027-09-25','bus','布拉格 → 庫倫洛夫','約3小時','RegioJet 或 FlixBus','出發前1個月'],
+ ['2027-09-27','bus','庫倫洛夫 → 哈修塔特','約3小時','門到門接駁小巴','出發前1～2個月'],
+ ['2027-09-28','train','哈修塔特 → 薩爾斯堡','約2～2.5小時','巴士＋火車',''],
+ ['2027-09-30','train','薩爾斯堡 → 蘇黎世 → 琉森','約6小時','ÖBB 到蘇黎世，再轉瑞士國鐵','早鳥約6個月前開賣'],
+ ['2027-10-02','train','琉森 → 因特拉肯 → 格林德瓦','約2.5小時','瑞士國鐵',''],
+ ['2027-10-04','train','格林德瓦 → 策馬特','約3.5小時','瑞士國鐵',''],
+ ['2027-10-05','train','策馬特 → 洛桑 → 巴黎','約7小時','TGV Lyria 不含在瑞士通行證內','越早買越便宜'],
+ ['2027-10-10','flight','巴黎 → 台北','11:20 → 隔天07:00','BR88 商務艙','已訂']];
+function renderMore(){
+  const full=SWISS_COMPARE.reduce((n,r)=>n+r[1],0);
+  const halfCost=150+full/2;
+  const stpCost=399+84*.5+72*.5+202*.75+102*.5; // 其餘火車全含
+  let h=`<nav class="seg" aria-label="其他頁目錄"><a href="#more" data-jump="m-tickets">交通票券</a><a href="#more" data-jump="m-events">節慶</a><a href="#more" data-jump="m-deals">優惠省錢</a><a href="#more" data-jump="m-legs">移動總覽</a><a href="#more" data-jump="m-settings">同步設定</a></nav>`;
+  h+=`<section id="m-tickets"><h2>交通票券</h2><p class="small muted" style="margin:-4px 0 10px">價格為2026年資料，2027年可能調整，購買前以官網為準。</p><div class="stack">`;
+  h+=TICKETS.map(g=>`<div class="card"><div class="country-h"><h3>${COUNTRY[g.c].name}</h3><span class="cur">${COUNTRY[g.c].cur}</span></div>
+    ${g.items.map(t=>`<div class="ticket"><div class="row"><div style="font-weight:600">${esc(t.name)}</div><span class="price">${esc(t.price)}</span></div>
+     <div class="chips" style="margin-top:4px"><span class="chip ${t.tagc}">${esc(t.tag)}</span>${t.use?`<span class="chip plain">${esc(t.use)}</span>`:''}</div>
+     <div class="it-note">${esc(t.note)}</div>${t.url?`<div class="it-links"><a target="_blank" rel="noopener" href="${esc(t.url)}">${esc(new URL(t.url).hostname.replace('www.',''))}</a></div>`:''}</div>`).join('')}
+    ${g.c==='CH'?`<details style="margin-top:10px"><summary>半價卡 vs 6日通行證：這趟行程粗估（每人）</summary><div class="tablewrap" style="margin-top:8px"><table class="compare"><thead><tr><th>路段</th><th style="text-align:right">原價 CHF</th></tr></thead><tbody>
+      ${SWISS_COMPARE.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td></tr>`).join('')}
+      <tr><td><b>原價合計</b></td><td class="n"><b>${full}</b></td></tr>
+      <tr><td>半價卡：150＋全部5折</td><td class="n">約 ${Math.round(halfCost)}</td></tr>
+      <tr><td>6日通行證：399＋登山交通折扣後自付</td><td class="n">約 ${Math.round(stpCost)}</td></tr></tbody></table></div>
+      <p class="small muted" style="margin:6px 0 0">原價為2026年約略票價，用來比較方向，不是精確報價。如果行程有加點或想要不用每段買票，通行證比較省事。</p></details>`:''}</div>`).join('');
+  h+=`</div></section>`;
+  h+=`<section id="m-events"><h2>行程中的節慶</h2><div class="card"><div class="list">${EVENTS.map(e=>`<div><div class="row"><div style="font-weight:600">${esc(e.name)}</div><div class="small num" style="white-space:nowrap">${esc(e.when)}</div></div>
+    <div class="small muted">${esc(e.where)}${e.day?' · 安排在 '+fmtDate(e.day):''}</div>${e.note?`<div class="it-note">${esc(e.note)}</div>`:''}</div>`).join('')}</div>
+    <p class="small muted" style="margin:12px 0 0">日期依2026年推估，出發前一個月再確認。</p></div></section>`;
+  h+=`<section id="m-deals"><h2>優惠與省錢</h2><div class="card"><div class="list">${DEALS.map(d=>`<div><div style="font-weight:600">${esc(d.name)}</div><div class="it-note" style="color:var(--ink)">${esc(d.body)}</div></div>`).join('')}</div></div></section>`;
+  h+=`<section id="m-legs"><h2>移動總覽</h2><div class="card">${LEGS.map(l=>`<div class="leg"><div><div class="num" style="font-weight:600">${fmtDate(l[0]).replace(/（.）/,'')}</div><span class="chip ${l[1]==='flight'?'wine':''}">${MODE[l[1]]}</span></div>
+    <div style="min-width:0"><div style="font-weight:600">${esc(l[2])}</div><div class="small">${esc(l[3])} · ${esc(l[4])}</div>${l[5]?`<div class="small muted">${l[5]==='已訂'?'<span class="chip good">已訂</span>':'預訂：'+esc(l[5])}</div>`:''}</div></div>`).join('')}</div></section>`;
+  h+=`<section id="m-settings"><h2>同步設定</h2><div class="card stack">
+   <p class="small" style="margin:0">接上 Google 試算表後，行程、住宿和花費會在你和太太的手機同步。兩支手機都要填一樣的網址和通關密語。</p>
+   <label>Google 試算表同步網址（Apps Script 網址）<input id="s-url" inputmode="url" value="${esc(settings.url)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+   <label>通關密語（和 Apps Script 裡設定的一樣）<input id="s-key" value="${esc(settings.key)}"></label>
+   <div class="grid2"><label>付款人 1<input id="s-n0" value="${esc(settings.names[0])}"></label><label>付款人 2<input id="s-n1" value="${esc(settings.names[1])}"></label></div>
+   <div class="grid3">${['EUR','CZK','CHF'].map(c=>`<label>1 ${c} = 台幣<input id="s-r-${c}" type="number" step="0.01" value="${settings.rates[c]}"></label>`).join('')}</div>
+   <div class="btnrow"><button class="btn primary" id="s-save">儲存設定</button></div>
+   <p class="small muted" style="margin:0" id="trip-sync">${tripSyncText()}</p></div></section>
+  <section><details class="card"><summary>備份與還原</summary><div class="stack" style="margin-top:12px">
+   <p class="small muted" style="margin:0">還沒設定同步前，可以複製備份貼到記事本；換手機時貼回來還原。</p>
+   <div class="btnrow"><button class="btn" id="b-copy">複製行程備份</button><button class="btn" id="b-csv">複製花費明細（CSV）</button></div>
+   <label>貼上備份內容<textarea id="b-paste" placeholder="貼上之前複製的備份"></textarea></label>
+   <div class="btnrow"><button class="btn" id="b-restore">從備份還原</button><button class="btn danger" id="b-reset">還原成預設行程</button></div>
+   <p class="small muted" style="margin:0">「還原成預設行程」會清掉所有行程修改和住宿資料，花費不受影響。</p></div></details></section>`;
+  $('#view').innerHTML=h;
+  $$('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth'})});
+  $('#s-save').onclick=()=>{settings.url=$('#s-url').value.trim();settings.key=$('#s-key').value.trim();settings.names=[$('#s-n0').value.trim()||'先生',$('#s-n1').value.trim()||'太太'];
+    ['EUR','CZK','CHF'].forEach(c=>{const v=+$('#s-r-'+c).value;if(v>0)settings.rates[c]=v});store.set('settings',settings);toast('設定已儲存');pullTrip();sync(true)};
+  const copy=(txt,ok)=>navigator.clipboard.writeText(txt).then(()=>toast(ok),()=>{$('#b-paste').value=txt;$('#b-paste').select();toast('無法自動複製，已放到下面欄位，請手動複製')});
+  $('#b-copy').onclick=()=>copy(JSON.stringify({honeymoon:1,trip:T()}),'已複製行程備份');
+  $('#b-csv').onclick=()=>{const rows=[['日期','金額','幣別','台幣','類別','付款人','備註']].concat(exps.filter(e=>e.pending!=='del').map(e=>[e.date,e.amount,e.currency,Math.round(twd(e)),e.category,e.payer,e.note]));
+    copy(rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n'),'已複製，可貼到試算表')};
+  $('#b-restore').onclick=()=>{try{const o=JSON.parse($('#b-paste').value);if(!o.trip||!o.trip.days)throw 0;trip.data=o.trip;changed('已從備份還原')}catch(e){toast('備份內容格式不對，請重新貼上')}};
+  const rs=$('#b-reset');rs.onclick=()=>armDelete(rs,()=>{trip.data=defaultTrip();changed('已還原成預設行程')});
+}
 
+/* =====================================================================
+   路由
+   ===================================================================== */
+const VIEWS={now:renderNow,plan:renderPlan,stay:renderStay,money:renderMoney,more:renderMore};
+function render(){const k=(location.hash||'#now').slice(1);const v=VIEWS[k]?k:'now';
+  $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===v?'page':'false'));VIEWS[v]()}
+window.addEventListener('hashchange',()=>{if(sheetOpen())closeSheet();render();window.scrollTo(0,0)});
+renderBanners();tick();render();pullTrip();sync(true);
+setInterval(tick,1000);
+setInterval(()=>{const k=(location.hash||'#now').slice(1);if((k==='now'||k==='')&&!sheetOpen()&&(!document.activeElement||document.activeElement===document.body))renderNow()},30000);
+setInterval(()=>{if(document.visibilityState!=='visible'||sheetOpen())return;pullTrip();if(location.hash==='#money')sync(true)},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pullTrip();sync(true)}});
+</script>
 </body>
 </html>
